@@ -39,6 +39,8 @@ One-time repository setup:
 
 The built `404.html` fallback lets React Router handle direct visits and browser refreshes on `/bride` and `/groom` with GitHub Pages hosting. No paid hosting or runtime services are used.
 
+If a first deployment fails because Pages is not enabled yet, enable **GitHub Actions** as the Pages source, then rerun the failed workflow from the **Actions** tab or push a new commit to `main`.
+
 ## Project structure
 
 ```text
