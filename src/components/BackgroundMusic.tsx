@@ -1,17 +1,32 @@
-import { useEffect, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 
-export default function BackgroundMusic() {
+export interface BackgroundMusicHandle {
+  start: () => void;
+}
+
+const BackgroundMusic = forwardRef<BackgroundMusicHandle>(function BackgroundMusic(_props, ref) {
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  useImperativeHandle(ref, () => ({
+    start() {
+      const audio = audioRef.current;
+      if (!audio || !audio.paused) return;
+
+      audio.volume = 0.35;
+      if (audio.ended || audio.currentTime > 0) audio.currentTime = 0;
+      void audio.play().catch((error: unknown) => {
+        console.error('Background music failed to play after opening the invitation.', error);
+      });
+    },
+  }));
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     audio.volume = 0.35;
-    audio.currentTime = 0;
     void audio.play().catch((error: unknown) => {
       if (error instanceof DOMException && error.name === 'NotAllowedError') {
-        console.info('Background music autoplay was blocked by the browser.');
         return;
       }
       console.error('Background music failed to play.', error);
@@ -28,4 +43,6 @@ export default function BackgroundMusic() {
       onError={() => console.error('Background music could not be loaded.')}
     />
   );
-}
+});
+
+export default BackgroundMusic;

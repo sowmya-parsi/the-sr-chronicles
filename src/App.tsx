@@ -1,21 +1,23 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { invitations, type InvitationId } from './config/invitationData';
 import InvitationCard from './components/InvitationCard';
-import BackgroundMusic from './components/BackgroundMusic';
+import BackgroundMusic, { type BackgroundMusicHandle } from './components/BackgroundMusic';
 import TempleEntrance from './components/TempleEntrance';
 
 function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
   const [isOpen, setIsOpen] = useState(false);
   const [showCard, setShowCard] = useState(false);
+  const musicRef = useRef<BackgroundMusicHandle>(null);
   const reduceMotion = useReducedMotion();
   const invitation = invitations[invitationId];
   const location = useLocation();
 
   function openDoors() {
     if (isOpen) return;
+    musicRef.current?.start();
     setIsOpen(true);
     window.setTimeout(() => {
       setShowCard(true);
@@ -36,7 +38,7 @@ function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
 
   return (
     <div className="invitation-page">
-      <BackgroundMusic />
+      <BackgroundMusic ref={musicRef} />
       <TempleEntrance
         isOpen={isOpen}
         onOpen={openDoors}
