@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ExternalLink, Heart, MapPin, Printer, Share2 } from 'lucide-react';
+import { CalendarDays, ExternalLink, Heart, MapPin, Printer, Share2 } from 'lucide-react';
 import type { InvitationConfig } from '../config/invitationData';
 import { createInvitationMessage, venue } from '../config/invitationData';
 import CountdownTimer from './CountdownTimer';
@@ -20,6 +20,42 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
       window.print();
     } catch (printFailure) {
       setDownloadError(`The invitation could not be opened for printing: ${String(printFailure)}`);
+    }
+  }
+
+  function saveDate() {
+    try {
+      const start = new Date(venue.isoDate);
+      const toCalendarDate = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const escapeCalendarText = (value: string) => value
+        .replace(/\\/g, '\\\\')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;')
+        .replace(/\n/g, '\\n');
+      const calendar = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//The SR Chronicles//Engagement//EN',
+        'BEGIN:VEVENT',
+        `UID:${invitation.id}-sowmya-ruthwik-engagement@the-sr-chronicles`,
+        `DTSTAMP:${toCalendarDate(new Date())}`,
+        `DTSTART:${toCalendarDate(start)}`,
+        `SUMMARY:${escapeCalendarText('Engagement Ceremony — Sowmya & Ruthwik')}`,
+        `LOCATION:${escapeCalendarText(`${venue.name}, ${venue.address}`)}`,
+        `URL:${venue.mapUrl}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+      const calendarUrl = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = calendarUrl;
+      link.download = 'sowmya-ruthwik-engagement.ics';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(calendarUrl), 1_000);
+    } catch (calendarFailure) {
+      setDownloadError(`The event could not be added to your calendar: ${String(calendarFailure)}`);
     }
   }
 
@@ -44,6 +80,23 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
       >
         <div className="card-frame card-frame--outer" aria-hidden="true" />
         <div className="card-frame card-frame--inner" aria-hidden="true" />
+        <div className="invitation-drape" aria-hidden="true">
+          <span className="drape-valance" />
+          <span className="drape-panel drape-panel--left" />
+          <span className="drape-panel drape-panel--right" />
+          <span className="drape-tie drape-tie--left" />
+          <span className="drape-tie drape-tie--right" />
+        </div>
+        <svg className="card-vine card-vine--left" viewBox="0 0 72 520" aria-hidden="true">
+          <path d="M47 510C20 440 54 386 27 324S55 206 30 148 45 70 21 20" />
+          <path d="M25 440c-19-3-25-18-18-31 16 3 24 15 18 31Zm21-68c-1-18 12-28 25-24 0 16-10 26-25 24Zm-24-65c-19-1-26-14-20-28 17 1 25 13 20 28Zm20-68c-1-18 13-27 26-22-1 16-11 25-26 22Zm-22-65c-18-4-23-18-15-31 16 4 22 17 15 31Zm17-62C27 96 36 83 50 84c4 15-4 26-18 28Z" />
+          <path d="M24 438 9 412m39-41 22-25m-47-40-18-27m39-41 20-25m-44-42-13-28m30-34 18-21" />
+        </svg>
+        <svg className="card-vine card-vine--right" viewBox="0 0 72 520" aria-hidden="true">
+          <path d="M47 510C20 440 54 386 27 324S55 206 30 148 45 70 21 20" />
+          <path d="M25 440c-19-3-25-18-18-31 16 3 24 15 18 31Zm21-68c-1-18 12-28 25-24 0 16-10 26-25 24Zm-24-65c-19-1-26-14-20-28 17 1 25 13 20 28Zm20-68c-1-18 13-27 26-22-1 16-11 25-26 22Zm-22-65c-18-4-23-18-15-31 16 4 22 17 15 31Zm17-62C27 96 36 83 50 84c4 15-4 26-18 28Z" />
+          <path d="M24 438 9 412m39-41 22-25m-47-40-18-27m39-41 20-25m-44-42-13-28m30-34 18-21" />
+        </svg>
         <span className="card-corner card-corner--tl" aria-hidden="true">❧</span>
         <span className="card-corner card-corner--tr" aria-hidden="true">❧</span>
         <span className="card-corner card-corner--bl" aria-hidden="true">❧</span>
@@ -80,6 +133,10 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             <strong>{venue.time}</strong>
           </div>
         </motion.div>
+        <motion.button className="save-date-button" type="button" onClick={saveDate} {...reveal(0.65)}>
+          <CalendarDays size={14} aria-hidden="true" />
+          Save the date
+        </motion.button>
         <motion.div className="card-venue" {...reveal(0.68)}>
           <MapPin size={15} strokeWidth={1.6} aria-hidden="true" />
           <div>
