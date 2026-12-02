@@ -16,6 +16,10 @@ export interface InvitationConfig {
   parentsHeading: string;
   parents: string[];
   regards: string;
+  shareIntroduction: string;
+  shareClosing: string;
+  shareSignoff: string;
+  shareSignature: string;
 }
 
 export const invitations: Record<InvitationId, InvitationConfig> = {
@@ -25,6 +29,10 @@ export const invitations: Record<InvitationId, InvitationConfig> = {
     parentsHeading: 'With love from the bride’s family',
     parents: ['Parsi Laxmi Prasad', 'Parsi Subhashini'],
     regards: 'Parsi Laxmi Prasad, Parsi Subhashini & family',
+    shareIntroduction: 'With immense joy and happiness, we cordially invite you and your family to celebrate the engagement ceremony of',
+    shareClosing: 'Your gracious presence and blessings will make this special occasion even more memorable for us.',
+    shareSignoff: 'With love and best wishes,',
+    shareSignature: 'Parsi Laxmi Prasad & Parsi Subhashini',
   },
   groom: {
     id: 'groom',
@@ -32,12 +40,38 @@ export const invitations: Record<InvitationId, InvitationConfig> = {
     parentsHeading: 'With love from the groom’s family',
     parents: ['Uppali Vijaya'],
     regards: 'Uppali Vijaya & family',
+    shareIntroduction: 'It gives us immense pleasure to invite you and your family to the engagement ceremony of',
+    shareClosing: 'We would be delighted to have you with us to share our happiness and bless the couple on their special day.',
+    shareSignoff: 'With warm regards and best wishes,',
+    shareSignature: 'Uppali Vijaya',
   },
 };
 
-export const invitationMessage = [
-  'With joy, we invite you to celebrate the engagement of Sowmya & Ruthwik.',
-  `${venue.date} at ${venue.time}`,
-  `${venue.name}, ${venue.address}`,
-  venue.mapUrl,
-].join('\n');
+export function createInvitationMessage(invitation: InvitationConfig, invitationUrl: string): string {
+  return [
+    '🙏 With the blessings of our elders and the grace of the Almighty,',
+    '',
+    invitation.shareIntroduction,
+    '',
+    '❤️ *Sowmya & Ruthwik* ❤️',
+    '',
+    '📅 *Date:* Saturday, 12th December 2026',
+    '🕧 *Time:* 12:30 PM',
+    '',
+    '📍 *Venue:*',
+    `${venue.name},`,
+    `${venue.address.replace('509382', '– 509382')}.`,
+    '',
+    '📌 Google Maps Location:',
+    venue.mapUrl,
+    '',
+    invitation.shareClosing,
+    '',
+    '💌 View our invitation:',
+    invitationUrl,
+    '',
+    invitation.shareSignoff,
+    '',
+    `*${invitation.shareSignature}*\nand family ❤️`,
+  ].join('\n');
+}

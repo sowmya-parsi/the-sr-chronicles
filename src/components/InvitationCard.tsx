@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, Heart, MapPin, Printer, Share2 } from 'lucide-react';
 import type { InvitationConfig } from '../config/invitationData';
-import { invitationMessage, venue } from '../config/invitationData';
+import { createInvitationMessage, venue } from '../config/invitationData';
 import CountdownTimer from './CountdownTimer';
 import LocationQRCode from './LocationQRCode';
 
@@ -23,7 +23,9 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
     }
   }
 
-  const shareUrl = `https://wa.me/?text=${encodeURIComponent(invitationMessage)}`;
+  const invitationUrl = new URL(`${import.meta.env.BASE_URL}${invitation.id}`, window.location.origin).href;
+  const shareMessage = createInvitationMessage(invitation, invitationUrl);
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
   const reveal = (delay: number) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 18 },
     whileInView: { opacity: 1, y: 0 },
