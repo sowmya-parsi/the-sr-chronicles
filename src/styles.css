@@ -355,6 +355,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
 .door-cover-panel::after { border-color: rgb(237 216 181 / 28%); }
 .door-seam { background: linear-gradient(90deg, rgb(41 48 39 / 38%), rgb(237 216 181 / 82%), rgb(41 48 39 / 38%)); }
 .cover-monogram { border-color: rgb(107 53 73 / 32%); color: var(--wine); }
+.cover-ganesha { width: 42px; height: 38px; margin: -4px 0 -7px; object-fit: contain; mix-blend-mode: multiply; }
 .cover-kicker { color: var(--green-deep); }
 .cover-date { color: var(--wine); }
 .open-button { color: var(--wine); }
@@ -434,6 +435,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
 }
 .ganesha-mark:hover, .ganesha-mark--blessed { transform: translateY(-2px) scale(1.035); box-shadow: inset 0 0 0 4px #fffaf3, 0 5px 20px rgb(107 53 73 / 20%); }
 .ganesha-mark svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; }
+.ganesha-mark img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .ganesha-ring { stroke: var(--gold); stroke-width: .8; }
 .ganesha-rays { stroke: var(--gold); stroke-width: 1.3; }
 .ganesha-ears { fill: rgb(183 120 123 / 15%); stroke: var(--rose); }
@@ -682,4 +684,134 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
 }
 @media print {
   .storybook-section, .families-section, .send-love { display: none !important; }
+}
+.invitation-main { padding-bottom: 104px; }
+.invitation-reveal { scroll-margin-top: 15px; }
+.bottom-nav {
+  position: fixed;
+  right: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 25;
+  display: flex;
+  width: min(calc(100vw - 20px), 540px);
+  justify-content: space-around;
+  gap: 2px;
+  border: 1px solid rgb(167 124 73 / 35%);
+  border-radius: 24px;
+  padding: 6px 5px;
+  background: rgb(255 250 240 / 95%);
+  box-shadow: 0 9px 26px rgb(61 42 49 / 18%);
+  transform: translateX(50%);
+  backdrop-filter: blur(14px);
+}
+.bottom-nav a {
+  display: flex;
+  min-width: 46px;
+  min-height: 48px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 17px;
+  color: var(--green-deep);
+  font-size: .48rem;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+.bottom-nav a:hover, .bottom-nav a:focus-visible { background: #e9eddf; color: var(--wine); }
+.bottom-nav a:last-child { color: var(--wine); }
+.bottom-nav svg { width: 17px; height: 17px; }
+.card-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 9px; }
+.card-tools .save-date-button { margin-top: 0; }
+.family-card { width: 100%; color: inherit; }
+.family-card-trigger { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.family-card-trigger:focus-visible { outline-offset: -4px; }
+.family-card--blessed { border-color: var(--rose); box-shadow: 0 0 0 3px rgb(183 120 123 / 12%), 0 14px 26px rgb(61 42 49 / 10%); }
+.family-card-flower { transition: transform .35s ease, color .35s ease; }
+.family-card--blessed .family-card-flower { color: var(--rose); transform: rotate(35deg) scale(1.6); }
+.family-relation { display: block; margin: -4px 0 4px; color: #817271; font-family: "Cormorant Garamond", Georgia, serif; font-size: .78rem; font-style: italic; }
+.family-card-blessing { display: block; min-height: 14px; margin-top: 7px; color: #8c796f; font-size: .48rem; letter-spacing: .04em; }
+.copy-address {
+  min-height: 38px;
+  margin-top: 7px;
+  border: 1px solid rgb(100 112 94 / 35%);
+  border-radius: 22px;
+  padding: 0 13px;
+  background: rgb(255 253 247 / 65%);
+  color: var(--green-deep);
+  cursor: pointer;
+  font-size: .61rem;
+}
+.copy-address:hover { background: #e8ecdf; }
+.blessings-garden { margin-top: 34px; }
+.lotus-pond {
+  position: relative;
+  display: flex;
+  min-height: 252px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  border: 1px solid rgb(167 124 73 / 28%);
+  border-radius: 22px 22px 14px 14px;
+  padding: 25px 18px 23px;
+  background:
+    radial-gradient(ellipse at 50% 105%, rgb(115 151 123 / 45%), transparent 58%),
+    radial-gradient(ellipse at 16% 90%, rgb(197 219 187 / 80%), transparent 40%),
+    radial-gradient(ellipse at 85% 85%, rgb(214 232 197 / 75%), transparent 36%),
+    linear-gradient(180deg, #f8efdf 0%, #efe9d4 54%, #cbdcc7 100%);
+  box-shadow: inset 0 -18px 34px rgb(71 111 87 / 9%), 0 12px 30px rgb(61 42 49 / 7%);
+}
+.lotus-pond::before, .lotus-pond::after { position: absolute; right: -10%; bottom: 24px; left: -10%; height: 34px; border-top: 1px solid rgb(77 125 112 / 30%); border-radius: 50%; content: ""; }
+.lotus-pond::after { bottom: 10px; left: 8%; opacity: .7; transform: scaleX(.8); }
+.pond-hill { position: absolute; bottom: 45px; width: 42%; height: 57px; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, rgb(129 157 113 / 25%), rgb(83 131 103 / 5%)); }
+.pond-hill--left { left: -16%; }
+.pond-hill--right { right: -15%; height: 75px; }
+.pond-message { position: relative; z-index: 2; order: -1; margin: 0 0 18px; text-align: center; }
+.pond-message p { margin: 0 0 4px; color: var(--wine); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.2rem; font-style: italic; }
+.pond-message span { color: #766b64; font-size: .57rem; }
+.pond-lotus { position: absolute; bottom: 55px; z-index: 2; display: grid; width: 68px; height: 68px; place-items: center; border: 1px solid rgb(167 124 73 / 35%); border-radius: 50%; background: radial-gradient(circle, #fff5e5 10%, #f3cfca 48%, #e9a0a6 70%, #cb7283 100%); box-shadow: 0 7px 15px rgb(72 62 61 / 15%); color: #9c475e; cursor: pointer; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.pond-lotus--one { left: calc(50% - 34px); }
+.pond-lotus--two { right: 16%; bottom: 42px; width: 52px; height: 52px; }
+.pond-lotus:hover, .pond-lotus--bloomed { transform: translateY(-7px) scale(1.13) rotate(-8deg); box-shadow: 0 12px 22px rgb(107 53 73 / 19%); }
+.pond-lotus--two.pond-lotus--bloomed { transform: translateY(-5px) scale(1.14) rotate(9deg); }
+.petal-burst { position: absolute; bottom: 86px; left: 50%; z-index: 4; width: 1px; height: 1px; pointer-events: none; }
+.petal-burst i { position: absolute; color: var(--rose); font-size: 15px; font-style: normal; animation: petal-bloom 1.7s ease-out both; }
+.petal-burst i:nth-child(1) { --petal-x: -95px; --petal-y: -67px; }
+.petal-burst i:nth-child(2) { --petal-x: -45px; --petal-y: -105px; animation-delay: .04s; }
+.petal-burst i:nth-child(3) { --petal-x: 0px; --petal-y: -88px; animation-delay: .08s; color: var(--wine); }
+.petal-burst i:nth-child(4) { --petal-x: 56px; --petal-y: -109px; animation-delay: .02s; }
+.petal-burst i:nth-child(5) { --petal-x: 100px; --petal-y: -56px; animation-delay: .06s; }
+@keyframes petal-bloom {
+  0% { opacity: 0; transform: translate(0, 0) scale(.25) rotate(0); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--petal-x), var(--petal-y)) scale(1.1) rotate(100deg); }
+}
+.blessing-notes { position: absolute; right: 12px; bottom: 10px; left: 12px; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.blessing-notes p { display: inline-flex; align-items: center; gap: 5px; margin: 0; border: 1px solid rgb(183 120 123 / 20%); border-radius: 15px; padding: 5px 9px; background: rgb(255 250 243 / 85%); color: var(--wine); font-family: "Cormorant Garamond", Georgia, serif; font-size: .75rem; }
+.blessing-form { display: flex; max-width: 500px; min-height: 48px; margin: 12px auto 0; border: 1px solid rgb(167 124 73 / 38%); border-radius: 28px; padding: 4px 5px 4px 15px; background: #fffaf1; box-shadow: 0 6px 17px rgb(61 42 49 / 5%); }
+.blessing-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: "Cormorant Garamond", Georgia, serif; font-size: .95rem; }
+.blessing-form input::placeholder { color: #9a8882; font-style: italic; }
+.blessing-form button { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 0; border-radius: 50%; background: var(--wine); color: #fffaf3; cursor: pointer; }
+.blessing-form button:disabled { background: #cbbeb1; cursor: not-allowed; }
+.garden-note { margin: 7px 4px 0; color: #857875; font-size: .53rem; text-align: center; }
+.closing-note { display: flex; flex-direction: column; align-items: center; margin: 34px 0 0; padding: 22px 12px 6px; border-top: 1px solid rgb(167 124 73 / 30%); color: var(--wine); text-align: center; }
+.closing-note > p { max-width: 430px; margin: 7px 0 12px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.25rem; font-style: italic; line-height: 1.2; text-transform: capitalize; }
+.closing-note span { color: #817271; font-family: "Cormorant Garamond", Georgia, serif; font-size: .86rem; font-style: italic; }
+.closing-note strong { margin-top: 3px; color: var(--wine); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+@media (max-width: 500px) {
+  .invitation-main { padding-bottom: 95px; }
+  .bottom-nav { width: calc(100vw - 14px); gap: 0; padding: 5px 3px; }
+  .bottom-nav a { min-width: 0; min-height: 46px; gap: 2px; font-size: .44rem; }
+  .bottom-nav svg { width: 16px; height: 16px; }
+  .card-tools { gap: 6px; }
+  .card-tools .save-date-button { padding-inline: 12px; font-size: .53rem; }
+  .lotus-pond { min-height: 240px; }
+  .pond-lotus--two { right: 12%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .family-card, .family-card-flower, .pond-lotus { transition: none; }
+  .petal-burst { display: none; }
 }

@@ -8,7 +8,7 @@ export const venue = {
   isoDate: '2026-12-12T12:30:00+05:30',
 } as const;
 
-export type InvitationId = 'bride' | 'groom';
+export type InvitationId = 'invitation' | 'bride' | 'groom';
 
 export interface InvitationConfig {
   id: InvitationId;
@@ -23,6 +23,17 @@ export interface InvitationConfig {
 }
 
 export const invitations: Record<InvitationId, InvitationConfig> = {
+  invitation: {
+    id: 'invitation',
+    familyLabel: 'A celebration of two families',
+    parentsHeading: 'With love from our families',
+    parents: ['Parsi Laxmi Prasad', 'Parsi Subhashini', 'Uppali Vijaya'],
+    regards: 'Parsi and Uppali families',
+    shareIntroduction: 'With immense joy, we invite you and your family to celebrate the engagement ceremony of',
+    shareClosing: 'Your presence and blessings will make our celebration complete.',
+    shareSignoff: 'With best regards,',
+    shareSignature: 'Parsi and Family\nUppali and Family',
+  },
   bride: {
     id: 'bride',
     familyLabel: 'The Bride’s Family',
@@ -72,6 +83,8 @@ export function createInvitationMessage(invitation: InvitationConfig, invitation
     '',
     invitation.shareSignoff,
     '',
-    `*${invitation.shareSignature}*\nand family ❤️`,
+    invitation.id === 'invitation'
+      ? `*${invitation.shareSignature}* ❤️`
+      : `*${invitation.shareSignature}*\nand family ❤️`,
   ].join('\n');
 }

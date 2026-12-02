@@ -35,16 +35,22 @@ export default function TempleEntrance({
         </div>
         <div className="cover-seal">
           <div className="cover-seal-frame" aria-hidden="true" />
+          <img
+            className="cover-ganesha"
+            src={`${import.meta.env.BASE_URL}ganesha-blessing.png`}
+            alt=""
+            aria-hidden="true"
+          />
           <span className="cover-kicker">{invitationLabel}</span>
           <span className="cover-monogram">S <i>&amp;</i> R</span>
           <h1>Sowmya <i>&amp;</i><br />Ruthwik</h1>
           <span className="cover-date">12 · 12 · 2026</span>
           <button className="open-button" type="button" onClick={onOpen}>
-            <span aria-hidden="true">✦</span> Tap to open <span aria-hidden="true">✦</span>
+            <span aria-hidden="true">✦</span> Open our invitation <span aria-hidden="true">✦</span>
           </button>
         </div>
       </div>
-      <span className="cover-bottom-note">A day to remember, a beginning to cherish</span>
+      <span className="cover-bottom-note">A beautiful celebration awaits…</span>
     </section>
   );
 }

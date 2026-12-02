@@ -1,6 +1,6 @@
 # The SR Chronicles
 
-A classic, portrait-first engagement invitation for Sowmya and Ruthwik. The bride-side and groom-side experiences share the same components and venue details, with family-specific copy at `/bride` and `/groom`.
+A single, portrait-first interactive engagement invitation for Sowmya and Ruthwik, celebrating both families together.
 
 ## Local development
 
@@ -20,12 +20,11 @@ npm run preview
 
 The build runs the TypeScript project check and creates a `404.html` SPA fallback alongside the production site.
 
-## Invitation routes
+## Invitation
 
-- Bride-side: `https://sowmya-parsi.github.io/the-sr-chronicles/bride`
-- Groom-side: `https://sowmya-parsi.github.io/the-sr-chronicles/groom`
+- Invitation: `https://sowmya-parsi.github.io/the-sr-chronicles/`
 
-The root URL presents both invitation choices. Each invitation includes the animated double-door entrance, event countdown, family-specific names and regards, print-ready portrait PDF, WhatsApp share link, and a QR code generated from the exact Google Maps venue URL.
+The invitation includes an animated temple-door entrance, the supplied Ganesha artwork, a story carousel, interactive family cards, live countdown, calendar download, venue address copy, a scannable QR code, and a blessings garden. Blessing notes are kept only in the visitor's current page session; no messages are uploaded or stored publicly. The former `/bride` and `/groom` paths redirect to the single invitation.
 
 ## GitHub Pages deployment
 
@@ -37,7 +36,7 @@ One-time repository setup:
 2. Set **Build and deployment → Source** to **GitHub Actions**.
 3. Push changes to `main` and follow the **Deploy to GitHub Pages** workflow in the **Actions** tab.
 
-The built `404.html` fallback lets React Router handle direct visits and browser refreshes on `/bride` and `/groom` with GitHub Pages hosting. No paid hosting or runtime services are used.
+The built `404.html` fallback supports direct visits and browser refreshes with GitHub Pages hosting. No paid hosting or runtime services are used.
 
 If a first deployment fails because Pages is not enabled yet, enable **GitHub Actions** as the Pages source, then rerun the failed workflow from the **Actions** tab or push a new commit to `main`.
 
@@ -58,4 +57,4 @@ src/
 .github/workflows/deploy.yml
 ```
 
-Update the family-specific invitation wording in `src/config/invitationData.ts`. The date, time, venue address, and Maps URL are shared from the same configuration to keep both versions consistent.
+Update the invitation wording and shared event details in `src/config/invitationData.ts`. The Ganesha artwork is in `public/ganesha-blessing.png`.

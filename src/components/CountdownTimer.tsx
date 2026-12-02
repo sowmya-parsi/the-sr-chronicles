@@ -27,7 +27,7 @@ export default function CountdownTimer() {
   }, []);
 
   return (
-    <section className="countdown" aria-label="Countdown to the engagement">
+    <section id="event-countdown" className="countdown" aria-label="Countdown to the engagement">
       <p className="eyebrow">Until we say “yes”</p>
       <div className="countdown-units">
         {Object.entries(timeLeft).map(([unit, value]) => (

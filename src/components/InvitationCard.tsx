@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CalendarDays, ChevronLeft, ChevronRight, ExternalLink, Heart, MapPin, Printer, Share2, Sparkles } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, ExternalLink, Heart, MapPin, Printer, Share2, Sparkles, Flower2, MapPinned } from 'lucide-react';
 import type { InvitationConfig } from '../config/invitationData';
 import { createInvitationMessage, venue } from '../config/invitationData';
 import CountdownTimer from './CountdownTimer';
@@ -33,6 +33,10 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
   const [blessingRevealed, setBlessingRevealed] = useState(false);
   const [storyIndex, setStoryIndex] = useState(0);
   const [heartsSent, setHeartsSent] = useState(0);
+  const [gardenMessage, setGardenMessage] = useState('');
+  const [sentBlessings, setSentBlessings] = useState<string[]>([]);
+  const [familyBlessings, setFamilyBlessings] = useState<string[]>([]);
+  const [addressCopied, setAddressCopied] = useState(false);
   const reduceMotion = useReducedMotion();
 
   function printCard() {
@@ -80,7 +84,28 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
     }
   }
 
-  const invitationUrl = new URL(`${import.meta.env.BASE_URL}${invitation.id}`, window.location.origin).href;
+  async function copyVenueAddress() {
+    try {
+      await navigator.clipboard.writeText(`${venue.name}, ${venue.address}`);
+      setAddressCopied(true);
+      window.setTimeout(() => setAddressCopied(false), 2_500);
+    } catch (clipboardFailure) {
+      setDownloadError(`The venue address could not be copied: ${String(clipboardFailure)}`);
+    }
+  }
+
+  function addBlessing(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const message = gardenMessage.trim();
+    if (!message) return;
+    setSentBlessings((blessings) => [message, ...blessings].slice(0, 3));
+    setGardenMessage('');
+  }
+
+  const invitationPath = invitation.id === 'invitation'
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}${invitation.id}`;
+  const invitationUrl = new URL(invitationPath, window.location.origin).href;
   const shareMessage = createInvitationMessage(invitation, invitationUrl);
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
   const reveal = (delay: number) => ({
@@ -131,16 +156,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             aria-expanded={blessingRevealed}
             onClick={() => setBlessingRevealed((revealed) => !revealed)}
           >
-            <svg viewBox="0 0 100 100" role="img" aria-label="Lord Ganesha">
-              <circle className="ganesha-ring" cx="50" cy="50" r="44" />
-              <path className="ganesha-rays" d="M50 2v8m0 80v8M2 50h8m80 0h8M16 16l6 6m56 56 6 6m0-68-6 6m-56 56-6 6" />
-              <path className="ganesha-ears" d="M39 35C29 22 17 23 19 36c1 9 8 15 19 15m23-16c10-13 22-12 20 1-1 9-8 15-19 15" />
-              <path className="ganesha-crown" d="m39 30 3-12 8 8 8-8 3 12m-22 0h22m-17-4h12" />
-              <path className="ganesha-face" d="M39 32c0-7 5-11 11-11s11 4 11 11v13c0 6-4 11-9 14m-8-15v1m12-1v1" />
-              <path className="ganesha-face" d="M48 50c-1 7-6 9-6 15 0 6 5 10 11 10 7 0 11-5 11-10 0-4-3-7-7-7m-12-8c-2 2-4 2-6 0m15 0c2 2 4 2 6 0" />
-              <path className="ganesha-face" d="M42 67c-7 2-12 7-15 14m31-14c7 2 12 7 15 14m-35-5c4 2 8 3 12 3s8-1 12-3m-21 8h18" />
-              <path className="ganesha-tilak" d="M47 34h6m-3-3v6m-10 20-3 4m26-4 3 4" />
-            </svg>
+            <img src={`${import.meta.env.BASE_URL}ganesha-blessing.png`} alt="Ganesha with lotus and floral ornaments" />
             <span className="ganesha-spark ganesha-spark--one" aria-hidden="true">✦</span>
             <span className="ganesha-spark ganesha-spark--two" aria-hidden="true">✧</span>
           </button>
@@ -174,10 +190,16 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             <strong>{venue.time}</strong>
           </div>
         </motion.div>
-        <motion.button className="save-date-button" type="button" onClick={saveDate} {...reveal(0.65)}>
-          <CalendarDays size={14} aria-hidden="true" />
-          Save the date
-        </motion.button>
+        <motion.div className="card-tools" {...reveal(0.65)}>
+          <button className="save-date-button" type="button" onClick={saveDate}>
+            <CalendarDays size={14} aria-hidden="true" />
+            Add to calendar
+          </button>
+          <button className="save-date-button" type="button" onClick={printCard}>
+            <Printer size={14} aria-hidden="true" />
+            Save invitation
+          </button>
+        </motion.div>
         <motion.div className="card-venue" {...reveal(0.68)}>
           <MapPin size={15} strokeWidth={1.6} aria-hidden="true" />
           <div>
@@ -247,7 +269,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           </div>
         </section>
 
-        <section className="families-section" aria-labelledby="families-title">
+        <section id="our-families" className="families-section" aria-labelledby="families-title">
           <div className="section-heading">
             <span className="section-flourish" aria-hidden="true">❧</span>
             <div>
@@ -257,34 +279,59 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
           </div>
           <div className="family-cards">
-            <article className="family-card family-card--bride">
+            <article
+              className={`family-card family-card--bride${familyBlessings.includes('bride') ? ' family-card--blessed' : ''}`}
+            >
               <span className="family-card-flower" aria-hidden="true">✿</span>
               <p>The bride</p>
               <h3>Sowmya</h3>
+              <span className="family-relation">Daughter of</span>
               <div className="family-card-rule"><span>♡</span></div>
               <ul>
                 <li>Parsi Laxmi Prasad</li>
                 <li>Parsi Subhashini</li>
               </ul>
+              <button
+                className="family-card-trigger"
+                type="button"
+                onClick={() => setFamilyBlessings((blessings) => blessings.includes('bride') ? blessings.filter((family) => family !== 'bride') : [...blessings, 'bride'])}
+                aria-pressed={familyBlessings.includes('bride')}
+                aria-label={familyBlessings.includes('bride') ? 'Remove blessing from Sowmya’s family' : 'Send a blessing to Sowmya’s family'}
+              />
+              <span className="family-card-blessing" aria-live="polite">{familyBlessings.includes('bride') ? 'Blessings received ✨' : 'Tap anywhere to send a blessing'}</span>
             </article>
-            <article className="family-card family-card--groom">
+            <article
+              className={`family-card family-card--groom${familyBlessings.includes('groom') ? ' family-card--blessed' : ''}`}
+            >
               <span className="family-card-flower" aria-hidden="true">✿</span>
               <p>The groom</p>
               <h3>Ruthwik</h3>
+              <span className="family-relation">Son of</span>
               <div className="family-card-rule"><span>♡</span></div>
               <ul>
                 <li>Uppali Vijaya</li>
               </ul>
+              <button
+                className="family-card-trigger"
+                type="button"
+                onClick={() => setFamilyBlessings((blessings) => blessings.includes('groom') ? blessings.filter((family) => family !== 'groom') : [...blessings, 'groom'])}
+                aria-pressed={familyBlessings.includes('groom')}
+                aria-label={familyBlessings.includes('groom') ? 'Remove blessing from Ruthwik’s family' : 'Send a blessing to Ruthwik’s family'}
+              />
+              <span className="family-card-blessing" aria-live="polite">{familyBlessings.includes('groom') ? 'Blessings received ✨' : 'Tap anywhere to send a blessing'}</span>
             </article>
           </div>
         </section>
 
-        <div className="venue-panel">
+        <div id="venue" className="venue-panel">
           <div className="venue-copy">
             <p className="eyebrow">The special day</p>
             <h2>Let’s celebrate<br /><em>together</em></h2>
             <p className="venue-name">{venue.name}</p>
             <p>{venue.address}</p>
+            <button className="copy-address" type="button" onClick={copyVenueAddress}>
+              {addressCopied ? 'Address copied ✓' : 'Copy venue address'}
+            </button>
             <p className="venue-time">{venue.date}<br />at {venue.time}</p>
             <a className="maps-link" href={venue.mapUrl} target="_blank" rel="noreferrer">
               <MapPin size={16} /> Open Google Maps <ExternalLink size={14} />
@@ -292,35 +339,81 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           </div>
           <LocationQRCode />
         </div>
-        <section className="send-love" aria-label="Send your love to the couple">
-          <Sparkles size={17} aria-hidden="true" />
-          <p>Be a part of our special day</p>
-          <button
-            type="button"
-            className={`send-heart${heartsSent > 0 ? ' send-heart--sent' : ''}`}
-            onClick={() => setHeartsSent((count) => count + 1)}
-            aria-label="Send a heart to Sowmya and Ruthwik"
-          >
-            <Heart size={17} fill="currentColor" />
-            Send a little love
-          </button>
-          <span className="heart-response" aria-live="polite">
-            {heartsSent > 0 ? `Thank you for the love! ${'♥'.repeat(Math.min(heartsSent, 5))}` : 'Tap the heart to send your blessings'}
-          </span>
+        <section id="blessings" className="blessings-garden" aria-labelledby="blessings-title">
+          <div className="section-heading">
+            <span className="section-flourish" aria-hidden="true">❧</span>
+            <div>
+              <p className="eyebrow">A little love goes a long way</p>
+              <h2 id="blessings-title">Send your blessings</h2>
+            </div>
+            <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
+          </div>
+          <div className="lotus-pond">
+            <span className="pond-hill pond-hill--left" aria-hidden="true" />
+            <span className="pond-hill pond-hill--right" aria-hidden="true" />
+            <button
+              className={`pond-lotus pond-lotus--one${heartsSent > 0 ? ' pond-lotus--bloomed' : ''}`}
+              type="button"
+              onClick={() => setHeartsSent((count) => count + 1)}
+              aria-label="Tap the lotus to send a blessing"
+            >
+              <Flower2 size={37} />
+            </button>
+            <button
+              className={`pond-lotus pond-lotus--two${heartsSent > 1 ? ' pond-lotus--bloomed' : ''}`}
+              type="button"
+              onClick={() => setHeartsSent((count) => count + 1)}
+              aria-label="Tap the second lotus to send a blessing"
+            >
+              <Flower2 size={30} />
+            </button>
+            {heartsSent > 0 && (
+              <span className="petal-burst" key={heartsSent} aria-hidden="true">
+                <i>✿</i><i>✿</i><i>♥</i><i>✿</i><i>✿</i>
+              </span>
+            )}
+            <div className="pond-message">
+              <p>{heartsSent > 0 ? 'Your blessings mean the world to us!' : 'Tap a lotus to send your love'}</p>
+              <span aria-live="polite">{heartsSent > 0 ? `${heartsSent} blessing${heartsSent === 1 ? '' : 's'} sent with love` : 'May love and joy bloom all around'}</span>
+            </div>
+            {sentBlessings.length > 0 && (
+              <div className="blessing-notes" aria-live="polite">
+                {sentBlessings.map((blessing, index) => <p key={`${blessing}-${index}`}>“{blessing}” <Heart size={12} fill="currentColor" /></p>)}
+              </div>
+            )}
+          </div>
+          <form className="blessing-form" onSubmit={addBlessing}>
+            <label className="sr-only" htmlFor="guest-blessing">Write a short blessing</label>
+            <input
+              id="guest-blessing"
+              value={gardenMessage}
+              onChange={(event) => setGardenMessage(event.target.value)}
+              maxLength={120}
+              placeholder="Write a little blessing…"
+            />
+            <button type="submit" disabled={!gardenMessage.trim()} aria-label="Add blessing">
+              <Heart size={16} />
+            </button>
+          </form>
+          <p className="garden-note">Your note is shown only during this visit and isn’t saved or sent.</p>
         </section>
-        <footer className="family-footer">
-          <Heart size={14} fill="currentColor" aria-hidden="true" />
-          <span>With love, {invitation.regards}</span>
+        <footer className="closing-note">
+          <Heart size={17} fill="currentColor" aria-hidden="true" />
+          <p>Your Presence &amp; Blessings Will Make Our Celebration Complete.</p>
+          <span>With best regards,</span>
+          <strong>Parsi and Family<br />Uppali and Family</strong>
         </footer>
       </motion.section>
-      <div className="action-bar" aria-label="Invitation actions">
-        <a className="action-button action-button--share" href={shareUrl} target="_blank" rel="noreferrer">
-          <Share2 size={16} /> <span>Share invitation</span>
+      <nav className="bottom-nav" aria-label="Invitation sections">
+        <a href="#our-story"><Sparkles size={16} /><span>Story</span></a>
+        <a href="#our-families"><Heart size={16} /><span>Families</span></a>
+        <a href="#event-countdown"><CalendarDays size={16} /><span>Day</span></a>
+        <a href="#venue"><MapPinned size={16} /><span>Venue</span></a>
+        <a href="#blessings"><Flower2 size={16} /><span>Love</span></a>
+        <a href={shareUrl} target="_blank" rel="noreferrer" aria-label="Share invitation on WhatsApp">
+          <Share2 size={16} /><span>Share</span>
         </a>
-        <button className="action-button" type="button" onClick={printCard}>
-          <Printer size={16} /> <span>Print / Save PDF</span>
-        </button>
-      </div>
+      </nav>
       {downloadError && <p className="action-error" role="alert">{downloadError}</p>}
     </main>
   );
