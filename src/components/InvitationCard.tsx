@@ -32,8 +32,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
   const [downloadError, setDownloadError] = useState('');
   const [blessingRevealed, setBlessingRevealed] = useState(false);
   const [storyIndex, setStoryIndex] = useState(0);
-  const [heartsSent, setHeartsSent] = useState(0);
-  const [familyBlessings, setFamilyBlessings] = useState<string[]>([]);
+  const [blessingCount, setBlessingCount] = useState(0);
   const [addressCopied, setAddressCopied] = useState(false);
   const reduceMotion = useReducedMotion();
 
@@ -279,9 +278,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
           </div>
           <div className="family-cards">
-            <article
-              className={`family-card family-card--bride${familyBlessings.includes('bride') ? ' family-card--blessed' : ''}`}
-            >
+            <article className="family-card family-card--bride">
               <span className="family-card-flower" aria-hidden="true">✿</span>
               <p>The bride</p>
               <h3>Sowmya</h3>
@@ -291,18 +288,8 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
                 <li>Parsi Laxmi Prasad</li>
                 <li>Parsi Subhashini</li>
               </ul>
-              <button
-                className="family-card-trigger"
-                type="button"
-                onClick={() => setFamilyBlessings((blessings) => blessings.includes('bride') ? blessings.filter((family) => family !== 'bride') : [...blessings, 'bride'])}
-                aria-pressed={familyBlessings.includes('bride')}
-                aria-label={familyBlessings.includes('bride') ? 'Remove blessing from Sowmya’s family' : 'Send a blessing to Sowmya’s family'}
-              />
-              <span className="family-card-blessing" aria-live="polite">{familyBlessings.includes('bride') ? 'Blessings received ✨' : 'Tap anywhere to send a blessing'}</span>
             </article>
-            <article
-              className={`family-card family-card--groom${familyBlessings.includes('groom') ? ' family-card--blessed' : ''}`}
-            >
+            <article className="family-card family-card--groom">
               <span className="family-card-flower" aria-hidden="true">✿</span>
               <p>The groom</p>
               <h3>Ruthwik</h3>
@@ -311,14 +298,6 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
               <ul>
                 <li>Uppali Vijaya</li>
               </ul>
-              <button
-                className="family-card-trigger"
-                type="button"
-                onClick={() => setFamilyBlessings((blessings) => blessings.includes('groom') ? blessings.filter((family) => family !== 'groom') : [...blessings, 'groom'])}
-                aria-pressed={familyBlessings.includes('groom')}
-                aria-label={familyBlessings.includes('groom') ? 'Remove blessing from Ruthwik’s family' : 'Send a blessing to Ruthwik’s family'}
-              />
-              <span className="family-card-blessing" aria-live="polite">{familyBlessings.includes('groom') ? 'Blessings received ✨' : 'Tap anywhere to send a blessing'}</span>
             </article>
           </div>
         </section>
@@ -343,51 +322,35 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           <div className="section-heading">
             <span className="section-flourish" aria-hidden="true">❧</span>
             <div>
-              <p className="eyebrow">A little love goes a long way</p>
-              <h2 id="blessings-title">Send your blessings</h2>
+              <p className="eyebrow">A South Indian tradition</p>
+              <h2 id="blessings-title">Offer a blessing</h2>
             </div>
             <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
           </div>
-          <button
-            className={`send-love-art${heartsSent > 0 ? ' send-love-art--sent' : ''}`}
-            type="button"
-            onClick={() => setHeartsSent((count) => count + 1)}
-            aria-label="Send love and blessings to Sowmya and Ruthwik"
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}send-love-art.png`}
-              alt=""
-              loading="lazy"
-            />
-            {heartsSent > 0 && <span className="send-love-pop" key={heartsSent} aria-hidden="true">♥</span>}
-          </button>
           <div className="lotus-pond">
             <span className="pond-hill pond-hill--left" aria-hidden="true" />
             <span className="pond-hill pond-hill--right" aria-hidden="true" />
             <button
-              className={`pond-lotus pond-lotus--one${heartsSent > 0 ? ' pond-lotus--bloomed' : ''}`}
+              className={`pond-lotus${blessingCount > 0 ? ' pond-lotus--bloomed' : ''}`}
               type="button"
-              onClick={() => setHeartsSent((count) => count + 1)}
-              aria-label="Tap the lotus to send a blessing"
+              onClick={() => setBlessingCount((count) => count + 1)}
+              aria-label="Offer a blessing for Sowmya and Ruthwik"
             >
-              <Flower2 size={37} />
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 43C21 31 22 17 32 8c10 9 11 23 0 35Z" />
+                <path d="M29 43C15 36 10 25 14 17c10 3 16 12 18 26Zm6 0c14-7 19-18 15-26-10 3-16 12-18 26Z" />
+                <path d="M25 44C12 43 5 35 6 28c10 0 19 5 26 17Zm14 0c13-1 20-9 19-16-10 0-19 5-26 17Z" />
+                <path d="M16 49c9 4 23 4 32 0M22 54c6 2 14 2 20 0" />
+              </svg>
             </button>
-            <button
-              className={`pond-lotus pond-lotus--two${heartsSent > 1 ? ' pond-lotus--bloomed' : ''}`}
-              type="button"
-              onClick={() => setHeartsSent((count) => count + 1)}
-              aria-label="Tap the second lotus to send a blessing"
-            >
-              <Flower2 size={30} />
-            </button>
-            {heartsSent > 0 && (
-              <span className="petal-burst" key={heartsSent} aria-hidden="true">
+            {blessingCount > 0 && (
+              <span className="petal-burst" key={blessingCount} aria-hidden="true">
                 <i>✿</i><i>✿</i><i>♥</i><i>✿</i><i>✿</i>
               </span>
             )}
             <div className="pond-message">
-              <p>{heartsSent > 0 ? 'Your blessings mean the world to us!' : 'Tap a lotus to send your love'}</p>
-              <span aria-live="polite">{heartsSent > 0 ? 'A little love blooms here on your screen' : 'May love and joy bloom all around'}</span>
+              <p>{blessingCount > 0 ? 'Your blessings mean the world to us!' : 'Touch the lotus to offer your blessings'}</p>
+              <span aria-live="polite">{blessingCount > 0 ? 'A little joy has bloomed for the couple' : 'May love and joy bloom all around'}</span>
             </div>
           </div>
         </section>
@@ -403,7 +366,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
         <a href="#our-families"><Heart size={16} /><span>Families</span></a>
         <a href="#event-countdown"><CalendarDays size={16} /><span>Day</span></a>
         <a href="#venue"><MapPinned size={16} /><span>Venue</span></a>
-        <a href="#blessings"><Flower2 size={16} /><span>Love</span></a>
+        <a href="#blessings"><Flower2 size={16} /><span>Blessings</span></a>
         <a href={shareUrl} target="_blank" rel="noreferrer" aria-label="Share invitation on WhatsApp">
           <Share2 size={16} /><span>Share</span>
         </a>

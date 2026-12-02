@@ -57,4 +57,4 @@ src/
 .github/workflows/deploy.yml
 ```
 
-Update the invitation wording and shared event details in `src/config/invitationData.ts`. The supplied Ganesha, couple, and Send Love artwork is in `public/ganesha-blessing.png`, `public/couple-illustration.png`, and `public/send-love-art.png`.
+Update the invitation wording and shared event details in `src/config/invitationData.ts`. The invitation uses the supplied Ganesha and couple artwork in `public/ganesha-blessing.png` and `public/couple-illustration.png`. The supplied Send Love artwork remains in `public/send-love-art.png`, but is intentionally not displayed so the blessings garden has one clear lotus interaction.
