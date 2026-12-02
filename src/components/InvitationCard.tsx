@@ -12,6 +12,7 @@ interface InvitationCardProps {
 
 export default function InvitationCard({ invitation }: InvitationCardProps) {
   const [downloadError, setDownloadError] = useState('');
+  const [blessingRevealed, setBlessingRevealed] = useState(false);
   const reduceMotion = useReducedMotion();
 
   function printCard() {
@@ -102,10 +103,30 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
         <span className="card-corner card-corner--bl" aria-hidden="true">❧</span>
         <span className="card-corner card-corner--br" aria-hidden="true">❧</span>
 
-        <motion.div className="ganesha-mark" aria-label="Auspicious floral motif" {...reveal(0.1)}>
-          <span className="ganesha-halo">✳</span>
-          <span className="ganesha-symbol">ॐ</span>
-          <span className="ganesha-submark">❧ &nbsp; ✦ &nbsp; ❧</span>
+        <motion.div className="ganesha-wrap" {...reveal(0.1)}>
+          <button
+            className={`ganesha-mark${blessingRevealed ? ' ganesha-mark--blessed' : ''}`}
+            type="button"
+            aria-label={blessingRevealed ? 'Hide Lord Ganesha blessing' : 'Reveal Lord Ganesha blessing'}
+            aria-expanded={blessingRevealed}
+            onClick={() => setBlessingRevealed((revealed) => !revealed)}
+          >
+            <svg viewBox="0 0 100 100" role="img" aria-label="Lord Ganesha">
+              <circle className="ganesha-ring" cx="50" cy="50" r="44" />
+              <path className="ganesha-rays" d="M50 2v8m0 80v8M2 50h8m80 0h8M16 16l6 6m56 56 6 6m0-68-6 6m-56 56-6 6" />
+              <path className="ganesha-ears" d="M39 35C29 22 17 23 19 36c1 9 8 15 19 15m23-16c10-13 22-12 20 1-1 9-8 15-19 15" />
+              <path className="ganesha-crown" d="m39 30 3-12 8 8 8-8 3 12m-22 0h22m-17-4h12" />
+              <path className="ganesha-face" d="M39 32c0-7 5-11 11-11s11 4 11 11v13c0 6-4 11-9 14m-8-15v1m12-1v1" />
+              <path className="ganesha-face" d="M48 50c-1 7-6 9-6 15 0 6 5 10 11 10 7 0 11-5 11-10 0-4-3-7-7-7m-12-8c-2 2-4 2-6 0m15 0c2 2 4 2 6 0" />
+              <path className="ganesha-face" d="M42 67c-7 2-12 7-15 14m31-14c7 2 12 7 15 14m-35-5c4 2 8 3 12 3s8-1 12-3m-21 8h18" />
+              <path className="ganesha-tilak" d="M47 34h6m-3-3v6m-10 20-3 4m26-4 3 4" />
+            </svg>
+            <span className="ganesha-spark ganesha-spark--one" aria-hidden="true">✦</span>
+            <span className="ganesha-spark ganesha-spark--two" aria-hidden="true">✧</span>
+          </button>
+          <p className={`blessing-note${blessingRevealed ? ' blessing-note--visible' : ''}`} aria-live="polite">
+            {blessingRevealed ? 'May Lord Ganesha bless this new beginning' : 'Tap for a blessing'}
+          </p>
         </motion.div>
         <motion.p className="card-blessing" {...reveal(0.2)}>With the blessings of our families</motion.p>
         <motion.div className="gold-rule" {...reveal(0.28)}><span>✦</span></motion.div>
