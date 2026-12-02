@@ -206,14 +206,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           and your blessings make our beginning all the more special.
         </motion.p>
         <motion.p className="card-family" {...reveal(0.73)}>{invitation.parentsHeading}</motion.p>
-        <motion.div className="parents-list" {...reveal(0.76)}>
-          {invitation.parents.map((parent) => (
-            <span key={parent}>
-              <strong>{parent}</strong>
-              <small>along with family</small>
-            </span>
-          ))}
-        </motion.div>
+        <motion.p className="family-signoff" {...reveal(0.76)}>{invitation.regards}</motion.p>
         <motion.div className="lotus-art" aria-hidden="true" {...reveal(0.79)}>
           <svg viewBox="0 0 180 72" role="img">
             <path d="M90 64C77 45 70 27 90 8c20 19 13 37 0 56Z" />
@@ -329,7 +322,8 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           <div className="section-heading">
             <span className="section-flourish" aria-hidden="true">❧</span>
             <div>
-              <h2 id="blessings-title">Offer a blessing</h2>
+              <h2 id="blessings-title">Let Your Blessings Blossom</h2>
+              <p className="blessings-intro">Touch the lotus and leave a little blessing for us.</p>
             </div>
             <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
           </div>
@@ -355,7 +349,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
               </span>
             )}
             <div className="pond-message">
-              <p>{blessingCount > 0 ? 'Your blessings mean the world to us!' : 'Touch the lotus to offer your blessings'}</p>
+              <p>May every petal carry a wish for a lifetime of love.</p>
               <span aria-live="polite">{blessingCount > 0 ? 'A little joy has bloomed for the couple' : 'May love and joy bloom all around'}</span>
             </div>
           </div>

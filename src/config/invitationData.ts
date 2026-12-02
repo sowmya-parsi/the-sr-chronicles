@@ -17,6 +17,7 @@ export interface InvitationConfig {
   familyLabel: string;
   parentsHeading: string;
   parents: string[];
+  regards: string;
 }
 
 export const invitations: Record<InvitationId, InvitationConfig> = {
@@ -25,18 +26,21 @@ export const invitations: Record<InvitationId, InvitationConfig> = {
     familyLabel: 'A celebration of two families',
     parentsHeading: 'With love and regards,',
     parents: ['Parsi Laxmi Prasad', 'Parsi Subhashini', 'Uppali Vijaya'],
+    regards: 'Parsi and Uppali family',
   },
   bride: {
     id: 'bride',
     familyLabel: 'The Bride’s Family',
     parentsHeading: 'With love and regards,',
     parents: ['Parsi Laxmi Prasad', 'Parsi Subhashini'],
+    regards: 'Parsi family',
   },
   groom: {
     id: 'groom',
     familyLabel: 'The Groom’s Family',
     parentsHeading: 'With love and regards,',
     parents: ['Uppali Vijaya'],
+    regards: 'Uppali family',
   },
 };
 
@@ -74,7 +78,8 @@ export function createInvitationMessage(invitation: InvitationConfig, invitation
     'and your blessings make our beginning all the more special.',
     '',
     '*With love and regards,*',
-    ...invitation.parents.flatMap((parent) => [`*${parent}*`, 'along with family', '']),
+    `*${invitation.regards}*`,
+    '',
     '*Two hearts. One promise. A lifetime of togetherness.*',
   ].join('\n');
 }

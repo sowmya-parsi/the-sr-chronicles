@@ -1120,6 +1120,14 @@ body {
 .pond-lotus:focus-visible { outline-color: var(--green-deep); }
 .closing-note { border-color: rgb(169 124 73 / 33%); }
 .closing-note > p { text-transform: none; }
+.blessings-intro {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+}
+.pond-message p { max-width: 430px; }
 
 button:focus-visible, a:focus-visible { outline-color: var(--green-deep); }
 .card-mantra {
@@ -1167,22 +1175,13 @@ button:focus-visible, a:focus-visible { outline-color: var(--green-deep); }
 .event-details > div { min-width: 0; text-align: center; }
 .event-details strong { text-wrap: balance; }
 .card-family { margin: 15px 0 5px; color: var(--wine); }
-.parents-list {
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-}
-.parents-list > span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-}
-.parents-list small {
-  color: var(--ink-soft);
+.family-signoff {
+  margin: 0;
+  color: var(--wine);
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: .83rem;
-  font-style: italic;
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-align: center;
 }
 .card-bottom { justify-content: center; }
 
