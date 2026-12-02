@@ -34,7 +34,7 @@ export default function TempleEntrance({
           <span className="cover-kicker">{invitationLabel}</span>
           <h1><span>Sowmya</span><i>&amp;</i><span>Ruthwik</span></h1>
           <div className="cover-divider" aria-hidden="true"><span>✦</span></div>
-          <p className="cover-invitation">A promise, a beginning,<br />a lifetime of love</p>
+          <p className="cover-invitation">A New Chapter.<br />A Timeless Promise.</p>
           <p className="cover-blessing">With the blessings of our families</p>
           <span className="cover-date">SATURDAY <i>·</i> 12 DECEMBER 2026 <i>·</i> 12:30 PM</span>
           <button className="open-button" type="button" onClick={onOpen}>

@@ -1,10 +1,12 @@
 export const venue = {
   name: 'Narsappa AC Convention Hall',
-  address: 'Amistapur, Telangana 509382',
+  address: 'Amistapur, Telangana – 509382',
   mapUrl: 'https://maps.app.goo.gl/LrsLAJnUjrSe9T1R6?g_st=iw',
   date: 'Saturday, 12 December 2026',
+  formalDate: 'Saturday, the 12th of December, 2026',
   shortDate: '12 December 2026',
   time: '12:30 PM',
+  formalTime: 'At 12:30 in the afternoon',
   isoDate: '2026-12-12T12:30:00+05:30',
 } as const;
 
@@ -15,46 +17,26 @@ export interface InvitationConfig {
   familyLabel: string;
   parentsHeading: string;
   parents: string[];
-  regards: string;
-  shareIntroduction: string;
-  shareClosing: string;
-  shareSignoff: string;
-  shareSignature: string;
 }
 
 export const invitations: Record<InvitationId, InvitationConfig> = {
   invitation: {
     id: 'invitation',
     familyLabel: 'A celebration of two families',
-    parentsHeading: 'With love from our families',
+    parentsHeading: 'With love and regards,',
     parents: ['Parsi Laxmi Prasad', 'Parsi Subhashini', 'Uppali Vijaya'],
-    regards: 'Parsi and Uppali families',
-    shareIntroduction: 'With immense joy, we invite you and your family to celebrate the engagement ceremony of',
-    shareClosing: 'Your presence and blessings will make our celebration complete.',
-    shareSignoff: 'With best regards,',
-    shareSignature: 'Parsi and Family\nUppali and Family',
   },
   bride: {
     id: 'bride',
     familyLabel: 'The Bride’s Family',
-    parentsHeading: 'With love from the bride’s family',
+    parentsHeading: 'With love and regards,',
     parents: ['Parsi Laxmi Prasad', 'Parsi Subhashini'],
-    regards: 'Parsi Laxmi Prasad, Parsi Subhashini & family',
-    shareIntroduction: 'With immense joy and happiness, we cordially invite you and your family to celebrate the engagement ceremony of',
-    shareClosing: 'Your gracious presence and blessings will make this special occasion even more memorable for us.',
-    shareSignoff: 'With love and best wishes,',
-    shareSignature: 'Parsi Laxmi Prasad & Parsi Subhashini',
   },
   groom: {
     id: 'groom',
     familyLabel: 'The Groom’s Family',
-    parentsHeading: 'With love from the groom’s family',
+    parentsHeading: 'With love and regards,',
     parents: ['Uppali Vijaya'],
-    regards: 'Uppali Vijaya & family',
-    shareIntroduction: 'It gives us immense pleasure to invite you and your family to the engagement ceremony of',
-    shareClosing: 'We would be delighted to have you with us to share our happiness and bless the couple on their special day.',
-    shareSignoff: 'With warm regards and best wishes,',
-    shareSignature: 'Uppali Vijaya',
   },
 };
 
@@ -63,28 +45,36 @@ export function createInvitationMessage(invitation: InvitationConfig, invitation
     '💌 View our invitation:',
     invitationUrl,
     '',
-    '🙏 With the blessings of our elders and the grace of the Almighty,',
+    '॥ श्री गणेशाय नमः ॥',
     '',
-    invitation.shareIntroduction,
+    '*A New Chapter. A Timeless Promise.*',
     '',
-    '❤️ *Sowmya & Ruthwik* ❤️',
+    'Some moments are made beautiful by love,',
+    'and unforgettable by the blessings of those we hold dear.',
     '',
-    '📅 *Date:* Saturday, 12th December 2026',
-    '🕧 *Time:* 12:30 PM',
+    'With hearts filled with joy and gratitude,',
+    'we invite you to be part of a cherished beginning as',
     '',
-    '📍 *Venue:*',
+    '*Sowmya & Ruthwik*',
+    '',
+    'exchange rings and embark on a beautiful journey of togetherness.',
+    '',
+    '*THE ENGAGEMENT CEREMONY*',
+    venue.formalDate,
+    venue.formalTime,
+    '',
+    '*Venue:*',
     `${venue.name},`,
-    `${venue.address.replace('509382', '– 509382')}.`,
+    venue.address,
     '',
-    '📌 Google Maps Location:',
+    '*Google Maps Location:*',
     venue.mapUrl,
     '',
-    invitation.shareClosing,
+    'May your presence grace the occasion',
+    'and your blessings make our beginning all the more special.',
     '',
-    invitation.shareSignoff,
-    '',
-    invitation.id === 'invitation'
-      ? `*${invitation.shareSignature}* ❤️`
-      : `*${invitation.shareSignature}*\nand family ❤️`,
+    '*With love and regards,*',
+    ...invitation.parents.flatMap((parent) => [`*${parent}*`, 'along with family', '']),
+    '*Two hearts. One promise. A lifetime of togetherness.*',
   ].join('\n');
 }

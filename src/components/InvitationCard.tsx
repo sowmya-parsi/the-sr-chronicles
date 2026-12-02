@@ -30,7 +30,6 @@ const storyMoments = [
 
 export default function InvitationCard({ invitation }: InvitationCardProps) {
   const [downloadError, setDownloadError] = useState('');
-  const [blessingRevealed, setBlessingRevealed] = useState(false);
   const [storyIndex, setStoryIndex] = useState(0);
   const [blessingCount, setBlessingCount] = useState(0);
   const [addressCopied, setAddressCopied] = useState(false);
@@ -138,33 +137,33 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
         <span className="card-corner card-corner--br" aria-hidden="true">❧</span>
 
         <motion.div className="ganesha-wrap" {...reveal(0.1)}>
-          <button
-            className={`ganesha-mark${blessingRevealed ? ' ganesha-mark--blessed' : ''}`}
-            type="button"
-            aria-label={blessingRevealed ? 'Hide Lord Ganesha blessing' : 'Reveal Lord Ganesha blessing'}
-            aria-expanded={blessingRevealed}
-            onClick={() => setBlessingRevealed((revealed) => !revealed)}
-          >
-            <img src={`${import.meta.env.BASE_URL}ganesha-blessing.png`} alt="Ganesha with lotus and floral ornaments" />
+          <p className="card-mantra" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+          <div className="ganesha-mark" aria-hidden="true">
+            <img src={`${import.meta.env.BASE_URL}ganesha-blessing.png`} alt="" />
             <span className="ganesha-spark ganesha-spark--one" aria-hidden="true">✦</span>
             <span className="ganesha-spark ganesha-spark--two" aria-hidden="true">✧</span>
-          </button>
-          <p className={`blessing-note${blessingRevealed ? ' blessing-note--visible' : ''}`} aria-live="polite">
-            {blessingRevealed ? 'May Lord Ganesha bless this new beginning' : 'Tap for a blessing'}
-          </p>
+          </div>
         </motion.div>
-        <motion.p className="card-blessing" {...reveal(0.2)}>With the blessings of our families</motion.p>
-        <motion.div className="gold-rule" {...reveal(0.28)}><span>✦</span></motion.div>
-        <motion.p className="card-invitation" {...reveal(0.35)}>
-          Together with our families,<br />we joyfully invite you to our
+        <motion.p className="card-theme-title" {...reveal(0.2)}>A New Chapter.<br />A Timeless Promise.</motion.p>
+        <motion.p className="card-blessing" {...reveal(0.25)}>
+          Some moments are made beautiful by love,<br />
+          and unforgettable by the blessings of those we hold dear.
         </motion.p>
-        <motion.p className="card-ceremony" {...reveal(0.4)}>Engagement Ceremony</motion.p>
-        <motion.div className="couple-names" {...reveal(0.48)}>
+        <motion.div className="gold-rule" {...reveal(0.3)}><span>✦</span></motion.div>
+        <motion.p className="card-invitation" {...reveal(0.35)}>
+          With hearts filled with joy and gratitude,<br />
+          we invite you to be part of a cherished beginning as
+        </motion.p>
+        <motion.div className="couple-names" {...reveal(0.42)}>
           <span>Sowmya</span>
           <i>&</i>
           <span>Ruthwik</span>
         </motion.div>
-        <motion.figure className="couple-artwork" {...reveal(0.5)}>
+        <motion.p className="card-promise" {...reveal(0.46)}>
+          exchange rings and embark on a beautiful journey of togetherness.
+        </motion.p>
+        <motion.p className="card-ceremony" {...reveal(0.5)}>The Engagement Ceremony</motion.p>
+        <motion.figure className="couple-artwork" {...reveal(0.52)}>
           <img
             src={`${import.meta.env.BASE_URL}couple-illustration.png`}
             alt="A warm illustrated portrait of Sowmya and Ruthwik together"
@@ -174,19 +173,15 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           <span className="artwork-heart artwork-heart--two" aria-hidden="true">✦</span>
           <figcaption>A little glimpse of our happy ever after</figcaption>
         </motion.figure>
-        <motion.p className="card-family" {...reveal(0.52)}>{invitation.parentsHeading}</motion.p>
-        <motion.div className="parents-list" {...reveal(0.56)}>
-          {invitation.parents.map((parent) => <span key={parent}>{parent}</span>)}
-        </motion.div>
         <motion.div className="event-details" {...reveal(0.62)}>
           <div>
             <span className="event-label">The day</span>
-            <strong>{venue.date}</strong>
+            <strong>{venue.formalDate}</strong>
           </div>
           <span className="detail-divider" aria-hidden="true">✦</span>
           <div>
             <span className="event-label">The hour</span>
-            <strong>{venue.time}</strong>
+            <strong>{venue.formalTime}</strong>
           </div>
         </motion.div>
         <motion.div className="card-tools" {...reveal(0.65)}>
@@ -206,7 +201,20 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             <span>{venue.address}</span>
           </div>
         </motion.div>
-        <motion.div className="lotus-art" aria-hidden="true" {...reveal(0.72)}>
+        <motion.p className="card-promise card-promise--closing" {...reveal(0.7)}>
+          May your presence grace the occasion<br />
+          and your blessings make our beginning all the more special.
+        </motion.p>
+        <motion.p className="card-family" {...reveal(0.73)}>{invitation.parentsHeading}</motion.p>
+        <motion.div className="parents-list" {...reveal(0.76)}>
+          {invitation.parents.map((parent) => (
+            <span key={parent}>
+              <strong>{parent}</strong>
+              <small>along with family</small>
+            </span>
+          ))}
+        </motion.div>
+        <motion.div className="lotus-art" aria-hidden="true" {...reveal(0.79)}>
           <svg viewBox="0 0 180 72" role="img">
             <path d="M90 64C77 45 70 27 90 8c20 19 13 37 0 56Z" />
             <path d="M87 64C63 51 46 35 50 22c20 3 33 17 40 42ZM93 64c24-13 41-29 37-42-20 3-33 17-40 42Z" />
@@ -215,8 +223,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             <circle cx="90" cy="63" r="3" />
           </svg>
         </motion.div>
-        <motion.div className="card-bottom" {...reveal(0.8)}>
-          <p className="card-regards">With love &amp; best wishes<br /><strong>{invitation.regards}</strong></p>
+        <motion.div className="card-bottom" {...reveal(0.82)}>
           <LocationQRCode compact />
         </motion.div>
       </motion.article>
@@ -322,7 +329,6 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           <div className="section-heading">
             <span className="section-flourish" aria-hidden="true">❧</span>
             <div>
-              <p className="eyebrow">A South Indian tradition</p>
               <h2 id="blessings-title">Offer a blessing</h2>
             </div>
             <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
@@ -356,9 +362,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
         </section>
         <footer className="closing-note">
           <Heart size={17} fill="currentColor" aria-hidden="true" />
-          <p>Your Presence &amp; Blessings Will Make Our Celebration Complete.</p>
-          <span>With best regards,</span>
-          <strong>Parsi and Family<br />Uppali and Family</strong>
+          <p>Two hearts. One promise. A lifetime of togetherness.</p>
         </footer>
       </motion.section>
       <nav className="bottom-nav" aria-label="Invitation sections">
