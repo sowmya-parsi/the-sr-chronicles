@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
@@ -11,26 +11,41 @@ function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
   const [isOpen, setIsOpen] = useState(false);
   const [showCard, setShowCard] = useState(false);
   const musicRef = useRef<BackgroundMusicHandle>(null);
+  const revealTimer = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
   const invitation = invitations[invitationId];
   const location = useLocation();
+
+  useEffect(() => () => {
+    if (revealTimer.current !== null) window.clearTimeout(revealTimer.current);
+  }, []);
+
+  function revealInvitation() {
+    if (revealTimer.current !== null) {
+      window.clearTimeout(revealTimer.current);
+      revealTimer.current = null;
+    }
+    setShowCard(true);
+    window.setTimeout(() => {
+      document.getElementById('invitation-card')?.scrollIntoView({
+        behavior: reduceMotion ? 'instant' : 'smooth',
+        block: 'start',
+      });
+    }, 150);
+  }
 
   function openDoors() {
     if (isOpen) return;
     musicRef.current?.start();
     setIsOpen(true);
-    window.setTimeout(() => {
-      setShowCard(true);
-      window.setTimeout(() => {
-        document.getElementById('invitation-card')?.scrollIntoView({
-          behavior: reduceMotion ? 'instant' : 'smooth',
-          block: 'start',
-        });
-      }, 150);
-    }, reduceMotion ? 0 : 1_800);
+    revealTimer.current = window.setTimeout(revealInvitation, reduceMotion ? 0 : 1_800);
   }
 
   function replay() {
+    if (revealTimer.current !== null) {
+      window.clearTimeout(revealTimer.current);
+      revealTimer.current = null;
+    }
     setShowCard(false);
     setIsOpen(false);
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
@@ -42,6 +57,7 @@ function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
       <TempleEntrance
         isOpen={isOpen}
         onOpen={openDoors}
+        onSkip={revealInvitation}
         invitationLabel={invitation.familyLabel}
       />
       {showCard && (
@@ -76,8 +92,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<InvitationPage invitationId="invitation" />} />
-      <Route path="/bride" element={<Navigate to="/" replace />} />
-      <Route path="/groom" element={<Navigate to="/" replace />} />
+      <Route path="/bride" element={<InvitationPage invitationId="bride" />} />
+      <Route path="/groom" element={<InvitationPage invitationId="groom" />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

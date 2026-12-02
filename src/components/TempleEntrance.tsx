@@ -1,26 +1,38 @@
 interface TempleEntranceProps {
   isOpen: boolean;
   onOpen: () => void;
+  onSkip: () => void;
   invitationLabel: string;
 }
 
 export default function TempleEntrance({
   isOpen,
   onOpen,
+  onSkip,
   invitationLabel,
 }: TempleEntranceProps) {
   return (
     <section className={`entrance ${isOpen ? 'entrance--open' : ''}`} aria-label="Invitation cover">
       <div className="classic-cover">
+        <div className="cover-light" aria-hidden="true" />
         <div className="cover-glitter" aria-hidden="true" />
-        <div className="cover-orbit cover-orbit--one" aria-hidden="true" />
-        <div className="cover-orbit cover-orbit--two" aria-hidden="true" />
-        <svg className="cover-botanical" viewBox="0 0 360 640" aria-hidden="true">
-          <path d="M37 500C73 448 36 397 72 350s-5-95 34-145 1-99 43-150" />
-          <path d="M72 353c-25-3-39-22-32-42 22 2 37 17 32 42Zm17-76c-4-23 10-39 29-39 3 21-9 36-29 39Zm28-76c-24-9-31-28-19-45 21 8 30 25 19 45Zm33-72c1-23 17-35 36-29-2 21-16 33-36 29Z" />
-          <path d="M323 500c-36-52 1-103-35-150s5-95-34-145-1-99-43-150" />
-          <path d="M288 353c25-3 39-22 32-42-22 2-37 17-32 42Zm-17-76c4-23-10-39-29-39-3 21 9 36 29 39Zm-28-76c24-9 31-28 19-45-21 8-30 25-19 45Zm-33-72c-1-23-17-35-36-29 2 21 16 33 36 29Z" />
-          <path d="M72 353 40 315m49-38 27-43m1-33-24-42m57-30 30-29M288 353l32-38m-49-38-27-43m-1-33 24-42m-57-30-30-29" />
+        <svg className="cover-floral-arch" viewBox="0 0 500 760" aria-hidden="true">
+          <path className="arch-outline" d="M55 748V315C55 164 137 54 250 54s195 110 195 261v433" />
+          <path className="arch-outline arch-outline--inner" d="M76 748V319c0-134 71-243 174-243s174 109 174 243v429" />
+          <path className="arch-leaf" d="M94 619c-28-2-42-19-36-39 24 1 40 15 36 39Zm27-81c-25-8-33-28-20-45 22 7 32 25 20 45Zm26-84c-27-4-39-22-30-41 24 3 38 20 30 41Zm28-84c-24-10-29-31-15-46 21 9 29 28 15 46Zm29-80c-26-8-34-28-21-46 23 8 33 27 21 46Z" />
+          <path className="arch-leaf" d="M406 619c28-2 42-19 36-39-24 1-40 15-36 39Zm-27-81c25-8 33-28 20-45-22 7-32 25-20 45Zm-26-84c27-4 39-22 30-41-24 3-38 20-30 41Zm-28-84c24-10 29-31 15-46-21 9-29 28-15 46Zm-29-80c26-8 34-28 21-46-23 8-33 27-21 46Z" />
+          <g className="arch-bloom">
+            <path d="M250 85c-14-17-12-34 0-45 12 11 14 28 0 45Zm-4-2c-20-9-27-24-20-38 17 7 25 20 20 38Zm8 0c20-9 27-24 20-38-17 7-25 20-20 38Zm-3 3h-2" />
+            <circle cx="250" cy="87" r="4" />
+          </g>
+          <g className="arch-bloom arch-bloom--side">
+            <path d="M99 526c-10-12-9-24 0-32 9 8 10 20 0 32Zm-3-1c-14-6-19-17-14-27 12 5 18 14 14 27Zm6 0c14-6 19-17 14-27-12 5-18 14-14 27Z" />
+            <circle cx="99" cy="527" r="3" />
+          </g>
+          <g className="arch-bloom arch-bloom--side arch-bloom--right">
+            <path d="M401 526c-10-12-9-24 0-32 9 8 10 20 0 32Zm-3-1c-14-6-19-17-14-27 12 5 18 14 14 27Zm6 0c14-6 19-17 14-27-12 5-18 14-14 27Z" />
+            <circle cx="401" cy="527" r="3" />
+          </g>
         </svg>
         <div className="cover-copy">
           <div className="cover-ganesha-wrap">
@@ -38,11 +50,16 @@ export default function TempleEntrance({
           <p className="cover-blessing">With the blessings of our families</p>
           <span className="cover-date">SATURDAY <i>·</i> 12 DECEMBER 2026 <i>·</i> 12:30 PM</span>
           <button className="open-button" type="button" onClick={onOpen}>
-            <span>Open the invitation</span>
+            <span>Enter our celebration</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" /></svg>
           </button>
         </div>
       </div>
+      {isOpen && (
+        <button className="skip-intro-button" type="button" onClick={onSkip}>
+          Skip the opening <span aria-hidden="true">→</span>
+        </button>
+      )}
     </section>
   );
 }
