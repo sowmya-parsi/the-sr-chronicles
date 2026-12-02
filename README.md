@@ -57,4 +57,4 @@ src/
 .github/workflows/deploy.yml
 ```
 
-Update the invitation wording and shared event details in `src/config/invitationData.ts`. The Ganesha artwork is in `public/ganesha-blessing.png`.
+Update the invitation wording and shared event details in `src/config/invitationData.ts`. The supplied Ganesha, couple, and Send Love artwork is in `public/ganesha-blessing.png`, `public/couple-illustration.png`, and `public/send-love-art.png`.

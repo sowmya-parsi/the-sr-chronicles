@@ -165,6 +165,16 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
           <i>&</i>
           <span>Ruthwik</span>
         </motion.div>
+        <motion.figure className="couple-artwork" {...reveal(0.5)}>
+          <img
+            src={`${import.meta.env.BASE_URL}couple-illustration.png`}
+            alt="A warm illustrated portrait of Sowmya and Ruthwik together"
+            loading="lazy"
+          />
+          <span className="artwork-heart artwork-heart--one" aria-hidden="true">♥</span>
+          <span className="artwork-heart artwork-heart--two" aria-hidden="true">✦</span>
+          <figcaption>A little glimpse of our happy ever after</figcaption>
+        </motion.figure>
         <motion.p className="card-family" {...reveal(0.52)}>{invitation.parentsHeading}</motion.p>
         <motion.div className="parents-list" {...reveal(0.56)}>
           {invitation.parents.map((parent) => <span key={parent}>{parent}</span>)}
@@ -338,6 +348,19 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             </div>
             <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
           </div>
+          <button
+            className={`send-love-art${heartsSent > 0 ? ' send-love-art--sent' : ''}`}
+            type="button"
+            onClick={() => setHeartsSent((count) => count + 1)}
+            aria-label="Send love and blessings to Sowmya and Ruthwik"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}send-love-art.png`}
+              alt=""
+              loading="lazy"
+            />
+            {heartsSent > 0 && <span className="send-love-pop" key={heartsSent} aria-hidden="true">♥</span>}
+          </button>
           <div className="lotus-pond">
             <span className="pond-hill pond-hill--left" aria-hidden="true" />
             <span className="pond-hill pond-hill--right" aria-hidden="true" />
@@ -364,7 +387,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
             )}
             <div className="pond-message">
               <p>{heartsSent > 0 ? 'Your blessings mean the world to us!' : 'Tap a lotus to send your love'}</p>
-              <span aria-live="polite">{heartsSent > 0 ? `${heartsSent} blessing${heartsSent === 1 ? '' : 's'} sent with love` : 'May love and joy bloom all around'}</span>
+              <span aria-live="polite">{heartsSent > 0 ? 'A little love blooms here on your screen' : 'May love and joy bloom all around'}</span>
             </div>
           </div>
         </section>
