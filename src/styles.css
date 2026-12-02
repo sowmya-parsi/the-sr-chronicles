@@ -806,30 +806,98 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
   .artwork-heart--one, .artwork-heart--two { animation: none; }
 }
 
-/* Set the invitation directly into the artwork's open central arch. */
+/* Romantic editorial cover: no temple backdrop, with the couple as the focal point. */
 .entrance {
   min-height: 100svh;
   padding: 0;
-  background: #f6e8c8;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(255 249 247 / 96%), transparent 49%),
+    radial-gradient(ellipse at 0% 18%, rgb(239 183 194 / 52%), transparent 40%),
+    radial-gradient(ellipse at 100% 82%, rgb(229 177 190 / 36%), transparent 40%),
+    linear-gradient(145deg, #f4dce2, #fff6f3 47%, #f6e5e8);
 }
-.entrance::before { inset: 10px; z-index: 2; border-color: rgb(167 124 73 / 32%); }
-.classic-cover { width: 100%; min-height: 100svh; padding: 24px; }
-.temple-backdrop { position: absolute; inset: 0; overflow: hidden; background: #f6e8c8; }
-.temple-backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.entrance::before { inset: 13px; z-index: 2; border-color: rgb(174 125 121 / 38%); }
+.classic-cover { isolation: isolate; width: min(100%, 560px); min-height: 100svh; padding: 34px 28px; }
+.classic-cover::before, .classic-cover::after {
+  position: absolute;
+  top: 50%;
+  width: 52px;
+  height: 190px;
+  border-top: 1px solid rgb(167 124 73 / 30%);
+  border-bottom: 1px solid rgb(167 124 73 / 30%);
+  content: "";
+  transform: translateY(-50%);
+}
+.classic-cover::before { left: 28px; border-left: 1px solid rgb(167 124 73 / 30%); border-radius: 60% 0 0 60%; }
+.classic-cover::after { right: 28px; border-right: 1px solid rgb(167 124 73 / 30%); border-radius: 0 60% 60% 0; }
+.cover-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 360px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(183 120 123 / 18%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.cover-orbit--two { width: min(94vw, 440px); border-color: rgb(181 138 127 / 16%); }
+.cover-botanical { position: absolute; top: 12%; left: 50%; z-index: 0; width: min(100%, 470px); height: 76%; fill: none; stroke: #a97978; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1; opacity: .2; transform: translateX(-50%); }
+.cover-glitter {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cover-glitter::before,
+.cover-glitter::after {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  content: "";
+  pointer-events: none;
+}
+.cover-glitter::before {
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 100%) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle, rgb(180 126 80 / 90%) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle, rgb(255 255 255 / 100%) 0 1.6px, transparent 2.5px),
+    radial-gradient(circle, rgb(180 126 80 / 86%) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle, rgb(255 255 255 / 98%) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle, rgb(180 126 80 / 84%) 0 1.6px, transparent 2.5px),
+    radial-gradient(circle, rgb(255 255 255 / 98%) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle, rgb(180 126 80 / 86%) 0 1.2px, transparent 2.1px);
+  background-position: 9% 20%, 87% 24%, 16% 73%, 89% 69%, 28% 32%, 75% 47%, 8% 52%, 93% 42%;
+  background-size: 5px 5px, 5px 5px, 6px 6px, 5px 5px, 5px 5px, 6px 6px, 5px 5px, 5px 5px;
+  animation: glitter-breathe 3.8s ease-in-out infinite alternate;
+}
+.cover-glitter::after {
+  background-image:
+    linear-gradient(transparent calc(50% - .65px), rgb(255 255 255 / 95%) 50%, transparent calc(50% + .65px)),
+    linear-gradient(90deg, transparent calc(50% - .65px), rgb(255 255 255 / 95%) 50%, transparent calc(50% + .65px)),
+    linear-gradient(transparent calc(50% - .6px), rgb(180 126 80 / 90%) 50%, transparent calc(50% + .6px)),
+    linear-gradient(90deg, transparent calc(50% - .6px), rgb(180 126 80 / 90%) 50%, transparent calc(50% + .6px)),
+    linear-gradient(transparent calc(50% - .6px), rgb(255 255 255 / 94%) 50%, transparent calc(50% + .6px)),
+    linear-gradient(90deg, transparent calc(50% - .6px), rgb(255 255 255 / 94%) 50%, transparent calc(50% + .6px));
+  background-position: 13% 25%, 13% 25%, 87% 33%, 87% 33%, 15% 78%, 15% 78%;
+  background-size: 17px 17px, 17px 17px, 12px 12px, 12px 12px, 15px 15px, 15px 15px;
+  animation: glitter-twinkle 3.6s ease-in-out infinite;
+}
+@keyframes glitter-breathe { from { opacity: .32; } to { opacity: .78; } }
+@keyframes glitter-twinkle { 0%, 100% { opacity: .18; transform: scale(.96); } 50% { opacity: .72; transform: scale(1); } }
 .cover-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
-  width: min(100%, 410px);
+  width: min(100%, 430px);
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  padding: 30px 18px;
-  background: radial-gradient(ellipse, rgb(255 248 227 / 39%), rgb(255 248 227 / 15%) 58%, transparent 76%);
+  padding: 28px 18px;
   color: #58342a;
   text-align: center;
-  text-shadow: 0 1px 14px rgb(255 246 220 / 48%);
+  text-shadow: 0 1px 10px rgb(255 250 241 / 78%);
   transition: opacity .55s ease, transform .75s cubic-bezier(.2,.7,.2,1);
 }
 .cover-ganesha-wrap {
@@ -837,11 +905,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
   width: 50px;
   height: 50px;
   place-items: center;
-  border: 1px solid rgb(167 124 73 / 50%);
+  border: 1px solid rgb(167 124 73 / 43%);
   border-radius: 50%;
   margin-bottom: 10px;
-  background: rgb(255 249 232 / 56%);
-  box-shadow: 0 2px 12px rgb(87 57 34 / 9%);
+  background: rgb(255 249 239 / 78%);
+  box-shadow: 0 2px 12px rgb(87 57 34 / 7%);
 }
 .cover-ganesha { width: 39px; height: 39px; margin: 0; object-fit: contain; mix-blend-mode: multiply; }
 .cover-kicker { margin: 0; color: #59604a; font-size: .57rem; letter-spacing: .15em; text-transform: uppercase; }
@@ -858,11 +926,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
   letter-spacing: 0;
   line-height: .8;
 }
-.cover-copy h1 i { margin: 3px 0 4px; color: #9e7947; font-size: .38em; line-height: 1; }
-.cover-divider { display: flex; width: min(180px, 72%); align-items: center; gap: 9px; margin: 11px auto 8px; color: #9e7947; font-size: .57rem; }
-.cover-divider::before, .cover-divider::after { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgb(181 138 80 / 75%)); content: ""; }
+.cover-copy h1 i { margin: 3px 0 4px; color: #bd8580; font-size: .38em; line-height: 1; }
+.cover-divider { display: flex; width: min(180px, 72%); align-items: center; gap: 9px; margin: 11px auto 8px; color: #ad7d56; font-size: .57rem; }
+.cover-divider::before, .cover-divider::after { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgb(181 138 80 / 62%)); content: ""; }
 .cover-divider::after { transform: rotate(180deg); }
 .cover-invitation { margin: 0; color: #5d5147; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.05rem; font-style: italic; line-height: 1.4; }
+.cover-blessing { margin: 12px 0 0; color: #78695c; font-family: "Cormorant Garamond", Georgia, serif; font-size: .92rem; font-style: italic; }
 .cover-date { margin-top: 10px; color: #485544; font-size: .56rem; font-weight: 600; letter-spacing: .12em; }
 .cover-date i { padding: 0 3px; color: #b58a50; font-style: normal; }
 .open-button {
@@ -888,15 +957,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
 .open-button:hover { transform: translateY(-2px); background: #4e2829; color: #fffaf0; }
 .open-button:hover svg { transform: translateX(3px); }
 .entrance--open .cover-copy { opacity: 0; transform: translateY(-12px) scale(.97); pointer-events: none; }
-.entrance--open .temple-backdrop img { transform: scale(1.025); transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
+.entrance--open .cover-botanical { opacity: .08; transition: opacity .8s ease; }
 
 @media (max-width: 700px) {
-  .classic-cover { padding: 20px; }
-  .cover-copy { width: min(100%, 380px); padding: 24px 10px; }
+  .classic-cover { padding: 24px 28px; }
+  .classic-cover::before, .classic-cover::after { width: 28px; height: 160px; }
+  .classic-cover::before { left: 19px; }
+  .classic-cover::after { right: 19px; }
+  .cover-copy { width: min(100%, 380px); padding: 22px 4px; }
   .cover-ganesha-wrap { width: 46px; height: 46px; margin-bottom: 8px; }
   .cover-ganesha { width: 36px; height: 36px; }
   .cover-copy h1 { font-size: clamp(2.85rem, 13vw, 3.65rem); }
   .cover-invitation { font-size: .98rem; }
+  .cover-blessing { margin-top: 10px; font-size: .84rem; }
   .cover-date { font-size: .49rem; letter-spacing: .09em; }
   .open-button { min-height: 44px; margin-top: 12px; }
 }
@@ -909,7 +982,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
   .open-button { min-height: 40px; margin-top: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cover-copy, .open-button, .open-button svg, .temple-backdrop img { transition: none; }
+  .cover-copy, .open-button, .open-button svg, .cover-botanical { transition: none; }
+  .cover-glitter::before, .cover-glitter::after { animation: none; }
 }
 .music-control {
   position: fixed;

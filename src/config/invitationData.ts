@@ -60,6 +60,9 @@ export const invitations: Record<InvitationId, InvitationConfig> = {
 
 export function createInvitationMessage(invitation: InvitationConfig, invitationUrl: string): string {
   return [
+    '💌 View our invitation:',
+    invitationUrl,
+    '',
     '🙏 With the blessings of our elders and the grace of the Almighty,',
     '',
     invitation.shareIntroduction,
@@ -77,9 +80,6 @@ export function createInvitationMessage(invitation: InvitationConfig, invitation
     venue.mapUrl,
     '',
     invitation.shareClosing,
-    '',
-    '💌 View our invitation:',
-    invitationUrl,
     '',
     invitation.shareSignoff,
     '',
