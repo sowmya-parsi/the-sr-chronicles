@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarDays, ChevronLeft, ChevronRight, ExternalLink, Heart, MapPin, Printer, Share2, Sparkles, Flower2, MapPinned } from 'lucide-react';
 import type { InvitationConfig } from '../config/invitationData';
@@ -33,8 +33,6 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
   const [blessingRevealed, setBlessingRevealed] = useState(false);
   const [storyIndex, setStoryIndex] = useState(0);
   const [heartsSent, setHeartsSent] = useState(0);
-  const [gardenMessage, setGardenMessage] = useState('');
-  const [sentBlessings, setSentBlessings] = useState<string[]>([]);
   const [familyBlessings, setFamilyBlessings] = useState<string[]>([]);
   const [addressCopied, setAddressCopied] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -92,14 +90,6 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
     } catch (clipboardFailure) {
       setDownloadError(`The venue address could not be copied: ${String(clipboardFailure)}`);
     }
-  }
-
-  function addBlessing(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const message = gardenMessage.trim();
-    if (!message) return;
-    setSentBlessings((blessings) => [message, ...blessings].slice(0, 3));
-    setGardenMessage('');
   }
 
   const invitationPath = invitation.id === 'invitation'
@@ -376,26 +366,7 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
               <p>{heartsSent > 0 ? 'Your blessings mean the world to us!' : 'Tap a lotus to send your love'}</p>
               <span aria-live="polite">{heartsSent > 0 ? `${heartsSent} blessing${heartsSent === 1 ? '' : 's'} sent with love` : 'May love and joy bloom all around'}</span>
             </div>
-            {sentBlessings.length > 0 && (
-              <div className="blessing-notes" aria-live="polite">
-                {sentBlessings.map((blessing, index) => <p key={`${blessing}-${index}`}>“{blessing}” <Heart size={12} fill="currentColor" /></p>)}
-              </div>
-            )}
           </div>
-          <form className="blessing-form" onSubmit={addBlessing}>
-            <label className="sr-only" htmlFor="guest-blessing">Write a short blessing</label>
-            <input
-              id="guest-blessing"
-              value={gardenMessage}
-              onChange={(event) => setGardenMessage(event.target.value)}
-              maxLength={120}
-              placeholder="Write a little blessing…"
-            />
-            <button type="submit" disabled={!gardenMessage.trim()} aria-label="Add blessing">
-              <Heart size={16} />
-            </button>
-          </form>
-          <p className="garden-note">Your note is shown only during this visit and isn’t saved or sent.</p>
         </section>
         <footer className="closing-note">
           <Heart size={17} fill="currentColor" aria-hidden="true" />

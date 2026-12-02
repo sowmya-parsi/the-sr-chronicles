@@ -24,7 +24,7 @@ The build runs the TypeScript project check and creates a `404.html` SPA fallbac
 
 - Invitation: `https://sowmya-parsi.github.io/the-sr-chronicles/`
 
-The invitation includes an animated temple-door entrance, the supplied Ganesha artwork, a story carousel, interactive family cards, live countdown, calendar download, venue address copy, a scannable QR code, and a blessings garden. Blessing notes are kept only in the visitor's current page session; no messages are uploaded or stored publicly. The former `/bride` and `/groom` paths redirect to the single invitation.
+The invitation includes an animated temple-door entrance, the supplied Ganesha artwork, a story carousel, interactive family cards, live countdown, calendar download, venue address copy, a scannable QR code, and a tap-to-bloom blessings garden. Blessings are purely visual interactions; the site does not collect or store guest messages. The former `/bride` and `/groom` paths redirect to the single invitation.
 
 ## GitHub Pages deployment
 
