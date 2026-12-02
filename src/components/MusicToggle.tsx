@@ -1,10 +1,33 @@
-import { useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
-export default function MusicToggle() {
+export interface MusicToggleHandle {
+  play: () => void;
+}
+
+const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_props, ref) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  async function playMusic(reportError: boolean) {
+    const audio = audioRef.current;
+    if (!audio || !audio.paused) return;
+
+    setHasError(false);
+    try {
+      audio.volume = 0.35;
+      await audio.play();
+    } catch {
+      if (reportError) setHasError(true);
+    }
+  }
+
+  useImperativeHandle(ref, () => ({ play: () => { void playMusic(false); } }));
+
+  useEffect(() => {
+    void playMusic(false);
+  }, []);
 
   async function toggleMusic() {
     const audio = audioRef.current;
@@ -15,13 +38,7 @@ export default function MusicToggle() {
       return;
     }
 
-    setHasError(false);
-    try {
-      audio.volume = 0.35;
-      await audio.play();
-    } catch {
-      setHasError(true);
-    }
+    await playMusic(true);
   }
 
   return (
@@ -30,7 +47,7 @@ export default function MusicToggle() {
         ref={audioRef}
         src={`${import.meta.env.BASE_URL}music/engagement-instrumental.wav`}
         loop
-        preload="none"
+        preload="auto"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onError={() => {
@@ -53,4 +70,6 @@ export default function MusicToggle() {
       </div>
     </>
   );
-}
+});
+
+export default MusicToggle;

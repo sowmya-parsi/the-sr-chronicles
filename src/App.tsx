@@ -1,21 +1,23 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { invitations, type InvitationId } from './config/invitationData';
 import InvitationCard from './components/InvitationCard';
-import MusicToggle from './components/MusicToggle';
+import MusicToggle, { type MusicToggleHandle } from './components/MusicToggle';
 import TempleEntrance from './components/TempleEntrance';
 
 function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
   const [isOpen, setIsOpen] = useState(false);
   const [showCard, setShowCard] = useState(false);
+  const musicRef = useRef<MusicToggleHandle>(null);
   const reduceMotion = useReducedMotion();
   const invitation = invitations[invitationId];
   const location = useLocation();
 
   function openDoors() {
     if (isOpen) return;
+    musicRef.current?.play();
     setIsOpen(true);
     window.setTimeout(() => {
       setShowCard(true);
@@ -36,7 +38,7 @@ function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
 
   return (
     <div className="invitation-page">
-      <MusicToggle />
+      <MusicToggle ref={musicRef} />
       <TempleEntrance
         isOpen={isOpen}
         onOpen={openDoors}
