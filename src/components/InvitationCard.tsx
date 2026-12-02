@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CalendarDays, ExternalLink, Heart, MapPin, Printer, Share2 } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, ExternalLink, Heart, MapPin, Printer, Share2, Sparkles } from 'lucide-react';
 import type { InvitationConfig } from '../config/invitationData';
 import { createInvitationMessage, venue } from '../config/invitationData';
 import CountdownTimer from './CountdownTimer';
@@ -10,9 +10,29 @@ interface InvitationCardProps {
   invitation: InvitationConfig;
 }
 
+const storyMoments = [
+  {
+    title: 'A new chapter',
+    copy: 'Two hearts, two families, and a lifetime of little moments waiting to unfold.',
+    symbol: '✦',
+  },
+  {
+    title: 'Rooted in family',
+    copy: 'With the love and blessings of our families, we begin this beautiful journey.',
+    symbol: '❧',
+  },
+  {
+    title: 'The beginning of forever',
+    copy: 'Come celebrate the first page of a story still being written.',
+    symbol: '♡',
+  },
+];
+
 export default function InvitationCard({ invitation }: InvitationCardProps) {
   const [downloadError, setDownloadError] = useState('');
   const [blessingRevealed, setBlessingRevealed] = useState(false);
+  const [storyIndex, setStoryIndex] = useState(0);
+  const [heartsSent, setHeartsSent] = useState(0);
   const reduceMotion = useReducedMotion();
 
   function printCard() {
@@ -182,10 +202,87 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
 
       <motion.section className="below-card" {...reveal(0.12)}>
         <CountdownTimer />
+        <section id="our-story" className="storybook-section" aria-labelledby="story-title">
+          <div className="section-heading">
+            <span className="section-flourish" aria-hidden="true">❧</span>
+            <div>
+              <p className="eyebrow">A little note from us</p>
+              <h2 id="story-title">Our story <span>so far</span></h2>
+            </div>
+            <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
+          </div>
+          <div className="story-card" aria-live="polite">
+            <span className="story-art" aria-hidden="true">{storyMoments[storyIndex].symbol}</span>
+            <span className="story-count">0{storyIndex + 1} <i>/</i> 0{storyMoments.length}</span>
+            <h3>{storyMoments[storyIndex].title}</h3>
+            <p>{storyMoments[storyIndex].copy}</p>
+            <div className="story-controls">
+              <button
+                type="button"
+                aria-label="Previous story note"
+                onClick={() => setStoryIndex((index) => (index + storyMoments.length - 1) % storyMoments.length)}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <div className="story-dots" aria-label={`Story note ${storyIndex + 1} of ${storyMoments.length}`}>
+                {storyMoments.map((moment, index) => (
+                  <button
+                    key={moment.title}
+                    className={index === storyIndex ? 'story-dot story-dot--active' : 'story-dot'}
+                    type="button"
+                    aria-label={`Show story note ${index + 1}`}
+                    aria-current={index === storyIndex ? 'step' : undefined}
+                    onClick={() => setStoryIndex(index)}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                aria-label="Next story note"
+                onClick={() => setStoryIndex((index) => (index + 1) % storyMoments.length)}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="families-section" aria-labelledby="families-title">
+          <div className="section-heading">
+            <span className="section-flourish" aria-hidden="true">❧</span>
+            <div>
+              <p className="eyebrow">With all our love</p>
+              <h2 id="families-title">Our families</h2>
+            </div>
+            <span className="section-flourish section-flourish--right" aria-hidden="true">❧</span>
+          </div>
+          <div className="family-cards">
+            <article className="family-card family-card--bride">
+              <span className="family-card-flower" aria-hidden="true">✿</span>
+              <p>The bride</p>
+              <h3>Sowmya</h3>
+              <div className="family-card-rule"><span>♡</span></div>
+              <ul>
+                <li>Parsi Laxmi Prasad</li>
+                <li>Parsi Subhashini</li>
+              </ul>
+            </article>
+            <article className="family-card family-card--groom">
+              <span className="family-card-flower" aria-hidden="true">✿</span>
+              <p>The groom</p>
+              <h3>Ruthwik</h3>
+              <div className="family-card-rule"><span>♡</span></div>
+              <ul>
+                <li>Uppali Vijaya</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
         <div className="venue-panel">
           <div className="venue-copy">
-            <p className="eyebrow">Gather with us</p>
-            <h2>Meet us in<br /><em>Amistapur</em></h2>
+            <p className="eyebrow">The special day</p>
+            <h2>Let’s celebrate<br /><em>together</em></h2>
             <p className="venue-name">{venue.name}</p>
             <p>{venue.address}</p>
             <p className="venue-time">{venue.date}<br />at {venue.time}</p>
@@ -193,10 +290,27 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
               <MapPin size={16} /> Open Google Maps <ExternalLink size={14} />
             </a>
           </div>
+          <LocationQRCode />
         </div>
+        <section className="send-love" aria-label="Send your love to the couple">
+          <Sparkles size={17} aria-hidden="true" />
+          <p>Be a part of our special day</p>
+          <button
+            type="button"
+            className={`send-heart${heartsSent > 0 ? ' send-heart--sent' : ''}`}
+            onClick={() => setHeartsSent((count) => count + 1)}
+            aria-label="Send a heart to Sowmya and Ruthwik"
+          >
+            <Heart size={17} fill="currentColor" />
+            Send a little love
+          </button>
+          <span className="heart-response" aria-live="polite">
+            {heartsSent > 0 ? `Thank you for the love! ${'♥'.repeat(Math.min(heartsSent, 5))}` : 'Tap the heart to send your blessings'}
+          </span>
+        </section>
         <footer className="family-footer">
           <Heart size={14} fill="currentColor" aria-hidden="true" />
-          <span>Made with love by {invitation.regards}</span>
+          <span>With love, {invitation.regards}</span>
         </footer>
       </motion.section>
       <div className="action-bar" aria-label="Invitation actions">

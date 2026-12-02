@@ -521,3 +521,165 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
   .ganesha-mark { box-shadow: none; }
   .blessing-note { color: transparent; }
 }
+
+.invitation-main { width: min(100%, 820px); margin-inline: auto; padding-inline: clamp(12px, 4vw, 28px); }
+.invitation-card {
+  border-radius: 22px 22px 10px 10px;
+  background:
+    radial-gradient(ellipse at 50% 2%, rgb(240 214 183 / 58%), transparent 25%),
+    radial-gradient(ellipse at 0% 100%, rgb(225 232 213 / 36%), transparent 28%),
+    radial-gradient(ellipse at 100% 88%, rgb(241 216 210 / 36%), transparent 29%),
+    linear-gradient(155deg, #fffdf7, #fff9ef 70%, #f8efe2);
+}
+.invitation-card::before { border-radius: 16px 16px 6px 6px; }
+.invitation-card::after { border-radius: 100px 100px 24px 24px; }
+.invitation-drape { height: 92px; }
+.drape-panel { width: 20%; height: 80px; border-radius: 0 0 62% 0; }
+.drape-panel--right { border-radius: 0 0 0 62%; }
+.card-vine { fill: rgb(100 112 94 / 11%); opacity: .58; }
+.ganesha-mark { width: 82px; height: 82px; }
+.card-blessing { margin-top: 6px; }
+.couple-names { font-size: clamp(3rem, 8vw, 4.7rem); }
+.event-details { border-radius: 18px; background: rgb(255 255 255 / 38%); }
+.save-date-button { min-height: 42px; padding-inline: 18px; font-size: .62rem; }
+.below-card { width: 100%; padding: 38px 0 24px; }
+.countdown {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(167 124 73 / 24%);
+  border-radius: 22px;
+  padding: 25px 15px 23px;
+  background:
+    radial-gradient(circle at 8% 15%, rgb(226 190 153 / 27%) 0 2px, transparent 3px),
+    radial-gradient(circle at 91% 73%, rgb(183 120 123 / 18%) 0 3px, transparent 4px),
+    linear-gradient(145deg, #fff9ee, #f8eadd);
+  box-shadow: 0 14px 34px rgb(61 42 49 / 6%);
+}
+.countdown .eyebrow { font-size: .62rem; }
+.countdown-units { gap: clamp(8px, 3vw, 15px); }
+.countdown-unit {
+  min-width: 0;
+  width: min(21%, 82px);
+  gap: 7px;
+  border: 1px solid rgb(167 124 73 / 25%);
+  border-radius: 13px;
+  padding: 10px 4px 8px;
+  background: linear-gradient(160deg, #fffdf7, #f7e8d8);
+  box-shadow: 0 4px 10px rgb(107 53 73 / 5%);
+}
+.countdown-unit strong { font-size: clamp(1.7rem, 7vw, 2.25rem); }
+.countdown-unit span { font-size: .48rem; letter-spacing: .1em; }
+.storybook-section, .families-section { margin-top: 36px; }
+.section-heading { display: flex; align-items: center; justify-content: center; gap: 13px; margin-bottom: 16px; text-align: center; }
+.section-heading .eyebrow { font-size: .52rem; }
+.section-heading h2 { margin: 2px 0 0; color: var(--green-deep); font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-style: italic; font-weight: 500; line-height: 1; }
+.section-heading h2 span { color: var(--wine); }
+.section-flourish { color: var(--green); font-size: 1.35rem; }
+.section-flourish--right { transform: scaleX(-1); }
+.story-card {
+  position: relative;
+  display: flex;
+  min-height: 226px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgb(167 124 73 / 32%);
+  border-radius: 20px 20px 7px 7px;
+  padding: 29px 24px 17px;
+  background:
+    radial-gradient(ellipse at 50% 130%, rgb(197 215 174 / 60%), transparent 50%),
+    radial-gradient(ellipse at 12% 20%, rgb(238 204 181 / 55%), transparent 40%),
+    linear-gradient(145deg, #fffaf0, #f4e3d2);
+  box-shadow: 0 14px 32px rgb(61 42 49 / 7%);
+  text-align: center;
+}
+.story-card::before, .story-card::after { position: absolute; width: 100px; height: 100px; border: 1px solid rgb(100 112 94 / 16%); border-radius: 50%; content: ""; pointer-events: none; }
+.story-card::before { top: -62px; left: -39px; box-shadow: 14px 13px 0 -12px #fffaf0, 29px 27px 0 -27px #64705e; }
+.story-card::after { right: -40px; bottom: -67px; box-shadow: -14px -13px 0 -12px #fffaf0, -29px -27px 0 -27px #64705e; }
+.story-art { display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid rgb(167 124 73 / 45%); border-radius: 50%; background: rgb(255 250 243 / 76%); color: var(--rose); font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; }
+.story-count { position: absolute; top: 15px; right: 17px; color: #917f72; font-size: .54rem; letter-spacing: .1em; }
+.story-count i { padding: 0 4px; color: var(--gold); font-style: normal; }
+.story-card h3 { margin: 13px 0 3px; color: var(--wine); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; font-style: italic; font-weight: 500; }
+.story-card p { max-width: 380px; margin: 0; color: #6f6260; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.04rem; line-height: 1.45; }
+.story-controls { display: flex; align-items: center; gap: 20px; margin-top: 14px; }
+.story-controls > button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgb(100 112 94 / 25%); border-radius: 50%; background: rgb(255 253 247 / 78%); color: var(--green-deep); cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.story-controls > button:hover { transform: scale(1.07); background: #e8ecdf; }
+.story-dots { display: flex; align-items: center; gap: 8px; }
+.story-dot { display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 50%; padding: 0; background: transparent; cursor: pointer; }
+.story-dot::before { width: 10px; height: 10px; border-radius: 50%; background: #d7bd9a; content: ""; transition: transform .2s ease, background .2s ease; }
+.story-dot--active::before { transform: scale(1.25); background: var(--green); }
+.family-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.family-card {
+  position: relative;
+  min-height: 194px;
+  overflow: hidden;
+  border: 1px solid rgb(167 124 73 / 36%);
+  border-radius: 17px 17px 8px 8px;
+  padding: 19px 13px 16px;
+  background: linear-gradient(150deg, #fffaf0, #f4e2d0);
+  box-shadow: 0 9px 22px rgb(61 42 49 / 6%);
+  text-align: center;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.family-card:hover { transform: translateY(-3px) rotate(-.5deg); box-shadow: 0 14px 26px rgb(61 42 49 / 10%); }
+.family-card--groom { background: linear-gradient(150deg, #f9f5e9, #e8ebdd); }
+.family-card-flower { position: absolute; top: 7px; right: 10px; color: rgb(183 120 123 / 55%); font-size: 1rem; }
+.family-card > p { margin: 2px 0 0; color: #765d58; font-family: "Cormorant Garamond", Georgia, serif; font-size: .95rem; font-style: italic; }
+.family-card h3 { margin: 1px 0 8px; color: var(--wine); font-family: "Great Vibes", cursive; font-size: 2.3rem; font-weight: 400; line-height: 1; }
+.family-card-rule { display: flex; align-items: center; gap: 8px; color: var(--rose); font-size: .65rem; }
+.family-card-rule::before, .family-card-rule::after { height: 1px; flex: 1; background: rgb(167 124 73 / 35%); content: ""; }
+.family-card ul { display: flex; flex-direction: column; gap: 3px; margin: 9px 0 0; padding: 0; color: #56484a; font-family: "Cormorant Garamond", Georgia, serif; font-size: .95rem; list-style: none; }
+.venue-panel {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  margin-top: 36px;
+  border-radius: 22px 22px 8px 8px;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 100% 100%, rgb(216 228 202 / 50%), transparent 38%),
+    linear-gradient(145deg, #fffaf0, #f2e3d5);
+}
+.venue-copy h2 { font-size: 1.9rem; }
+.venue-copy .venue-time { color: var(--wine) !important; }
+.qr-block { align-self: center; }
+.venue-qr { border-radius: 5px; background: white; }
+.maps-link { min-height: 42px; align-items: center; border: 0; border-radius: 25px; padding: 0 15px; background: var(--green-deep); color: #fffaf0; }
+.maps-link:hover { background: #354331; color: #fffaf0; }
+.send-love { display: flex; flex-direction: column; align-items: center; margin: 34px 0 0; color: var(--rose); text-align: center; }
+.send-love > p { margin: 5px 0 12px; color: var(--green-deep); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; font-style: italic; }
+.send-heart { display: inline-flex; min-height: 48px; align-items: center; gap: 9px; border: 1px solid var(--wine); border-radius: 30px; padding: 0 20px; background: var(--wine); color: #fffaf3; cursor: pointer; font-size: .7rem; letter-spacing: .04em; transition: transform .2s ease, background .2s ease; }
+.send-heart:hover { transform: translateY(-2px); background: #54283b; }
+.send-heart--sent svg { animation: heart-pop .36s ease; }
+@keyframes heart-pop { 50% { transform: scale(1.45); } }
+.heart-response { min-height: 20px; margin-top: 9px; color: #786b70; font-family: "Cormorant Garamond", Georgia, serif; font-size: .92rem; font-style: italic; }
+.family-footer { padding-top: 19px; }
+.action-bar { gap: 8px; padding: 7px; }
+.action-button { min-height: 44px; }
+@media (max-width: 700px) {
+  .invitation-main { padding-inline: 12px; }
+  .invitation-card { border-radius: 20px 20px 9px 9px; padding-inline: 22px; }
+  .below-card { padding-top: 30px; }
+  .couple-names { font-size: clamp(1.9rem, 9.3vw, 2.4rem); }
+  .storybook-section, .families-section { margin-top: 30px; }
+  .story-card { min-height: 220px; padding-inline: 20px; }
+  .family-cards { gap: 9px; }
+  .family-card { min-height: 186px; padding-inline: 9px; }
+  .family-card ul { font-size: .87rem; }
+  .venue-panel { grid-template-columns: 1fr; justify-items: center; gap: 16px; margin-top: 30px; padding: 22px 18px; text-align: center; }
+  .venue-copy .eyebrow { text-align: center; }
+  .venue-copy h2 { margin-top: 7px; }
+  .venue-copy .maps-link { justify-content: center; }
+  .qr-block { margin: 0; }
+}
+@media (max-width: 360px) {
+  .family-card h3 { font-size: 2rem; }
+  .family-card ul { font-size: .8rem; }
+  .action-button { gap: 6px; padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .family-card:hover, .story-controls > button:hover, .send-heart:hover { transform: none; }
+}
+@media print {
+  .storybook-section, .families-section, .send-love { display: none !important; }
+}

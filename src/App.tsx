@@ -92,13 +92,13 @@ function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
           {Array.from({ length: 14 }, (_, index) => <span key={index}>✿</span>)}
         </div>
       )}
-      <a className="scroll-cue" href="#invitation-card" onClick={(event) => {
+      <a className="scroll-cue" href={showCard ? '#our-story' : '#invitation-card'} onClick={(event) => {
         if (!showCard) {
           event.preventDefault();
           openDoors();
         }
       }}>
-        <span>{showCard ? 'Discover the details' : 'Begin the celebration'}</span>
+        <span>{showCard ? 'Scroll to explore' : 'Begin the celebration'}</span>
         <ArrowDown size={14} />
       </a>
       <AnimatePresence mode="wait">
