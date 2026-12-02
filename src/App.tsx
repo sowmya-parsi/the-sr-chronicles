@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { invitations, type InvitationId } from './config/invitationData';
 import InvitationCard from './components/InvitationCard';
+import MusicToggle from './components/MusicToggle';
 import TempleEntrance from './components/TempleEntrance';
 
 function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
@@ -35,6 +36,7 @@ function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
 
   return (
     <div className="invitation-page">
+      <MusicToggle />
       <TempleEntrance
         isOpen={isOpen}
         onOpen={openDoors}
@@ -50,15 +52,6 @@ function InvitationPage({ invitationId }: { invitationId: InvitationId }) {
           {Array.from({ length: 14 }, (_, index) => <span key={index}>✿</span>)}
         </div>
       )}
-      <a className="scroll-cue" href={showCard ? '#our-story' : '#invitation-card'} onClick={(event) => {
-        if (!showCard) {
-          event.preventDefault();
-          openDoors();
-        }
-      }}>
-        <span>{showCard ? 'Scroll to explore' : 'Begin the celebration'}</span>
-        <ArrowDown size={14} />
-      </a>
       <AnimatePresence mode="wait">
         {showCard && (
           <motion.div

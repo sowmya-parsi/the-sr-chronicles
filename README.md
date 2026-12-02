@@ -57,4 +57,4 @@ src/
 .github/workflows/deploy.yml
 ```
 
-Update the invitation wording and shared event details in `src/config/invitationData.ts`. The invitation uses the supplied Ganesha and couple artwork in `public/ganesha-blessing.png` and `public/couple-illustration.png`. The supplied Send Love artwork remains in `public/send-love-art.png`, but is intentionally not displayed so the blessings garden has one clear lotus interaction.
+Update the invitation wording and shared event details in `src/config/invitationData.ts`. The invitation uses the supplied Ganesha and couple artwork in `public/ganesha-blessing.png` and `public/couple-illustration.png`. The opening uses the supplied temple gateway artwork in `public/temple-open-background.jpg`, with invitation text placed directly in its open arch. Background music is an optional, user-controlled three-minute excerpt at `public/music/engagement-instrumental.wav`; it loops only after a guest presses Play music. The supplied Send Love artwork remains in `public/send-love-art.png`, but is intentionally not displayed so the blessings garden has one clear lotus interaction.

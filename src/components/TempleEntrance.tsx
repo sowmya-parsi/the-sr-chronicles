@@ -12,45 +12,29 @@ export default function TempleEntrance({
   return (
     <section className={`entrance ${isOpen ? 'entrance--open' : ''}`} aria-label="Invitation cover">
       <div className="classic-cover">
-        <div className="door-cover" aria-hidden="true">
-          <div className="door-cover-panel door-cover-panel--left">
-            <svg className="door-botanical" viewBox="0 0 180 560">
-              <path d="M25 500C110 420 24 340 115 260S55 115 150 45" />
-              <path d="M74 454C35 447 23 417 29 397c28 4 43 23 45 45ZM51 374c-32-12-37-38-25-57 26 12 36 34 25 57ZM84 319c-6-31 13-52 37-54 4 28-10 48-37 54ZM69 246c-30-10-38-35-27-56 26 10 38 31 27 56ZM96 185c-3-31 18-51 41-49 2 28-13 47-41 49ZM112 111c-24-20-24-47-7-63 21 18 26 41 7 63Z" />
-              <path d="M27 500h126" />
-              <circle cx="27" cy="500" r="4" />
-            </svg>
-            <span className="door-panel-mark">S</span>
-          </div>
-          <div className="door-cover-panel door-cover-panel--right">
-            <svg className="door-botanical" viewBox="0 0 180 560">
-              <path d="M25 500C110 420 24 340 115 260S55 115 150 45" />
-              <path d="M74 454C35 447 23 417 29 397c28 4 43 23 45 45ZM51 374c-32-12-37-38-25-57 26 12 36 34 25 57ZM84 319c-6-31 13-52 37-54 4 28-10 48-37 54ZM69 246c-30-10-38-35-27-56 26 10 38 31 27 56ZM96 185c-3-31 18-51 41-49 2 28-13 47-41 49ZM112 111c-24-20-24-47-7-63 21 18 26 41 7 63Z" />
-              <path d="M27 500h126" />
-              <circle cx="27" cy="500" r="4" />
-            </svg>
-            <span className="door-panel-mark">R</span>
-          </div>
-          <span className="door-seam" />
+        <div className="temple-backdrop" aria-hidden="true">
+          <img src={`${import.meta.env.BASE_URL}temple-open-background.jpg`} alt="" />
         </div>
-        <div className="cover-seal">
-          <div className="cover-seal-frame" aria-hidden="true" />
-          <img
-            className="cover-ganesha"
-            src={`${import.meta.env.BASE_URL}ganesha-blessing.png`}
-            alt=""
-            aria-hidden="true"
-          />
+        <div className="cover-copy">
+          <div className="cover-ganesha-wrap">
+            <img
+              className="cover-ganesha"
+              src={`${import.meta.env.BASE_URL}ganesha-blessing.png`}
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
           <span className="cover-kicker">{invitationLabel}</span>
-          <span className="cover-monogram">S <i>&amp;</i> R</span>
-          <h1>Sowmya <i>&amp;</i><br />Ruthwik</h1>
-          <span className="cover-date">12 · 12 · 2026</span>
+          <h1><span>Sowmya</span><i>&amp;</i><span>Ruthwik</span></h1>
+          <div className="cover-divider" aria-hidden="true"><span>✦</span></div>
+          <p className="cover-invitation">With the blessings of our families,<br />please join us for our engagement</p>
+          <span className="cover-date">SATURDAY <i>·</i> 12 DECEMBER 2026 <i>·</i> 12:30 PM</span>
           <button className="open-button" type="button" onClick={onOpen}>
-            <span aria-hidden="true">✦</span> Open our invitation <span aria-hidden="true">✦</span>
+            <span>Open the invitation</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" /></svg>
           </button>
         </div>
       </div>
-      <span className="cover-bottom-note">A beautiful celebration awaits…</span>
     </section>
   );
 }

@@ -1,0 +1,56 @@
+import { useRef, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
+
+export default function MusicToggle() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  async function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    setHasError(false);
+    try {
+      audio.volume = 0.35;
+      await audio.play();
+    } catch {
+      setHasError(true);
+    }
+  }
+
+  return (
+    <>
+      <audio
+        ref={audioRef}
+        src={`${import.meta.env.BASE_URL}music/engagement-instrumental.wav`}
+        loop
+        preload="none"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => {
+          setIsPlaying(false);
+          setHasError(true);
+        }}
+      />
+      <div className="music-control">
+        <button
+          className="music-toggle"
+          type="button"
+          onClick={toggleMusic}
+          aria-label={isPlaying ? 'Pause background music' : 'Play background music'}
+          aria-pressed={isPlaying}
+        >
+          {isPlaying ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
+          <span>{isPlaying ? 'Music on' : 'Play music'}</span>
+        </button>
+        {hasError && <span className="music-error" role="status">Music could not be played.</span>}
+      </div>
+    </>
+  );
+}
