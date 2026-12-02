@@ -224,6 +224,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
 .action-button--share:hover { background: var(--green-deep) !important; color: #fffdf7 !important; }
 .action-button:disabled { cursor: wait; opacity: .65; }
 .action-error { position: fixed; right: 50%; bottom: 75px; z-index: 20; width: min(92vw, 430px); border: 1px solid #a87d73; padding: 10px 14px; background: #f6e8df; color: #673c34; font-size: .7rem; transform: translateX(50%); }
+.share-status { position: fixed; right: 50%; bottom: 75px; z-index: 20; width: min(92vw, 430px); border: 1px solid rgb(169 124 73 / 48%); border-radius: 12px; padding: 10px 14px; background: #fff8f7; color: var(--wine); font-size: .7rem; text-align: center; transform: translateX(50%); box-shadow: 0 8px 24px rgb(61 42 49 / 12%); }
 
 @media (min-width: 900px) {
   .classic-cover { width: 500px; }
@@ -662,7 +663,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
   transform: translateX(50%);
   backdrop-filter: blur(14px);
 }
-.bottom-nav a {
+.bottom-nav a,
+.bottom-nav button {
   display: flex;
   min-width: 46px;
   min-height: 48px;
@@ -675,9 +677,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
   color: var(--green-deep);
   font-size: .48rem;
   text-decoration: none;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
   transition: background .2s ease, color .2s ease;
 }
-.bottom-nav a:hover, .bottom-nav a:focus-visible { background: #e9eddf; color: var(--wine); }
+.bottom-nav a:hover, .bottom-nav a:focus-visible,
+.bottom-nav button:hover, .bottom-nav button:focus-visible { background: #e9eddf; color: var(--wine); }
 .bottom-nav a:last-child { color: var(--wine); }
 .bottom-nav svg { width: 17px; height: 17px; }
 .card-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 9px; }
@@ -761,7 +768,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #71836d; outline-offs
 @media (max-width: 500px) {
   .invitation-main { padding-bottom: 95px; }
   .bottom-nav { width: calc(100vw - 14px); gap: 0; padding: 5px 3px; }
-  .bottom-nav a { min-width: 0; min-height: 46px; gap: 2px; font-size: .44rem; }
+  .bottom-nav a, .bottom-nav button { min-width: 0; min-height: 46px; gap: 2px; font-size: .44rem; }
   .bottom-nav svg { width: 16px; height: 16px; }
   .card-tools { gap: 6px; }
   .card-tools .save-date-button { padding-inline: 12px; font-size: .53rem; }

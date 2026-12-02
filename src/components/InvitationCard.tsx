@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarDays, ChevronLeft, ChevronRight, ExternalLink, Heart, MapPin, Printer, Share2, Sparkles, Flower2, MapPinned } from 'lucide-react';
 import type { InvitationConfig } from '../config/invitationData';
 import { createInvitationMessage, venue } from '../config/invitationData';
+import { createInvitationShareImage } from '../utils/createInvitationShareImage';
 import CountdownTimer from './CountdownTimer';
 import LocationQRCode from './LocationQRCode';
 
@@ -33,6 +34,9 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
   const [storyIndex, setStoryIndex] = useState(0);
   const [blessingCount, setBlessingCount] = useState(0);
   const [addressCopied, setAddressCopied] = useState(false);
+  const [shareImage, setShareImage] = useState<File | null>(null);
+  const [shareImageFailed, setShareImageFailed] = useState(false);
+  const [shareStatus, setShareStatus] = useState('');
   const reduceMotion = useReducedMotion();
 
   function printCard() {
@@ -96,6 +100,55 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
   const invitationUrl = new URL(invitationPath, window.location.origin).href;
   const shareMessage = createInvitationMessage(invitation, invitationUrl);
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+
+  useEffect(() => {
+    let active = true;
+    void createInvitationShareImage(invitation)
+      .then((file) => {
+        if (active) setShareImage(file);
+      })
+      .catch((shareImageFailure: unknown) => {
+        setShareImageFailed(true);
+        console.error('Could not prepare the invitation image for sharing.', shareImageFailure);
+      });
+    return () => { active = false; };
+  }, [invitation]);
+
+  async function shareInvitation() {
+    setShareStatus('');
+    if (shareImage && navigator.share && navigator.canShare?.({ files: [shareImage] })) {
+      try {
+        await navigator.share({
+          files: [shareImage],
+          title: 'Sowmya & Ruthwik — Engagement Invitation',
+          text: shareMessage,
+        });
+        return;
+      } catch (shareFailure) {
+        if (shareFailure instanceof DOMException && shareFailure.name === 'AbortError') return;
+        setDownloadError(`The invitation could not be shared: ${String(shareFailure)}`);
+        return;
+      }
+    }
+
+    if (shareImage) {
+      const imageUrl = URL.createObjectURL(shareImage);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = imageUrl;
+      downloadLink.download = shareImage.name;
+      downloadLink.click();
+      window.setTimeout(() => URL.revokeObjectURL(imageUrl), 1_000);
+    }
+    window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    if (!shareImage) {
+      setDownloadError(shareImageFailed
+        ? 'WhatsApp opened with the invitation message only because the invitation image could not be created.'
+        : 'The invitation image is still being prepared. WhatsApp opened with the invitation message only.');
+    } else {
+      setShareStatus('The invitation image was downloaded. Attach it in WhatsApp along with the prepared message.');
+      window.setTimeout(() => setShareStatus(''), 6_000);
+    }
+  }
   const reveal = (delay: number) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 18 },
     whileInView: { opacity: 1, y: 0 },
@@ -365,11 +418,12 @@ export default function InvitationCard({ invitation }: InvitationCardProps) {
         <a href="#event-countdown"><CalendarDays size={16} /><span>Day</span></a>
         <a href="#venue"><MapPinned size={16} /><span>Venue</span></a>
         <a href="#blessings"><Flower2 size={16} /><span>Blessings</span></a>
-        <a href={shareUrl} target="_blank" rel="noreferrer" aria-label="Share invitation on WhatsApp">
+        <button type="button" onClick={() => void shareInvitation()} aria-label="Share invitation with image">
           <Share2 size={16} /><span>Share</span>
-        </a>
+        </button>
       </nav>
       {downloadError && <p className="action-error" role="alert">{downloadError}</p>}
+      {shareStatus && <p className="share-status" role="status">{shareStatus}</p>}
     </main>
   );
 }
